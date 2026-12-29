@@ -1,5 +1,6 @@
 // Rebuild index.html after editing the notes:
 //   npm install markdown-it @vscode/markdown-it-katex   then   node tools/build.js
+// assets/katex.min.css and fonts must come from the same katex version that plugin uses.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const katex = require('@vscode/markdown-it-katex');
@@ -11,6 +12,8 @@ src = src.replace(/^---\n[\s\S]*?\n---\n/, '');
 // Obsidian image embeds and links to notes that are not published here
 src = src.replace(/!\[\[([^\]]+)\]\]/g, (_, f) => `\n![Difference-in-differences diagram](<${encodeURI(f)}>)\n`);
 src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
+
+src = src.replace(/^(> (?!\[!).*)(?=\n> )/gm, '$1  ');
 
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
@@ -34,18 +37,27 @@ html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
   const id = 's' + (toc.length + 1); toc.push(`<li><a href="#${id}">${t}</a></li>`);
   return `<h2 id="${id}">${t}</h2>`;
 });
-const nav = `<nav><details><summary>Contents</summary><ul>${toc.join('')}</ul></details></nav>`;
-html = html.replace('</h1>', '</h1>\n' + nav);
+const title = html.match(/<h1>[\s\S]*?<\/h1>/)[0];
+html = html.replace(title, '');
+const header = `<header><h1>Topic 3: Difference-in-Differences</h1><p>PP419</p></header>`;
+const nav = `<nav><details id="toc"><summary>Contents</summary><button id="answers" type="button">Show all answers</button> <button id="theme" type="button">Light mode</button><ul>${toc.join('')}</ul></details></nav>`;
 
 fs.writeFileSync(path.join(root, 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc('PP419 Topic 3: Difference-in-Differences')}</title>
+<title>${esc('Topic 3: Difference-in-Differences · PP419')}</title>
+<script>if(localStorage.theme==='light')document.documentElement.dataset.theme='light';</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
-</head><body><main>
+</head><body>${header}
+<div class="layout">
+${nav}
+<main>
 ${html}
 </main>
+</div>
+<script src="assets/page.js"></script>
 <script src="assets/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'neutral'});</script>
+<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==='light'?'neutral':'dark'});</script>
 </body></html>
 `);
