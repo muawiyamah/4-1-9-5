@@ -37,28 +37,42 @@ html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
   const id = 's' + (toc.length + 1); toc.push(`<li><a href="#${id}">${t}</a></li>`);
   return `<h2 id="${id}">${t}</h2>`;
 });
-const title = html.match(/<h1>[\s\S]*?<\/h1>/)[0];
-html = html.replace(title, '');
-const header = `<header><h1>Topic 3: Difference-in-Differences</h1><p>PP419</p></header>`;
-const nav = `<nav><details id="toc"><summary>Contents</summary><button id="answers" type="button">Show all answers</button> <button id="theme" type="button">Light mode</button><ul>${toc.join('')}</ul></details></nav>`;
+html = html.replace(/<h1>[\s\S]*?<\/h1>/, '');
 
-fs.writeFileSync(path.join(root, 'index.html'), `<!DOCTYPE html>
+const TOPICS = ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls',
+  'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration'];
+const READY = { 3: true };
+const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
+
+function page(file, tabTitle, heading, sub, body, scripts = '') {
+  fs.writeFileSync(path.join(root, file), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc('Topic 3: Difference-in-Differences · PP419')}</title>
-<script>if(localStorage.theme==='light')document.documentElement.dataset.theme='light';</script>
+<title>${esc(tabTitle)}</title>
+<script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
-</head><body>${header}
-<div class="layout">
-${nav}
+</head><body>
+<div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header><h1>${esc(heading)}</h1><p>${esc(sub)}</p></header>
 <main>
-${html}
+${DISCLAIMER}
+${body}
 </main>
-</div>
-<script src="assets/widgets.js"></script>
-<script src="assets/page.js"></script>
-<script src="assets/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==='light'?'neutral':'dark'});</script>
+${scripts}<script src="assets/page.js"></script>
 </body></html>
 `);
+}
+
+const cards = TOPICS.map((t, i) => `<a class="card${READY[i + 1] ? '' : ' soon'}" href="topic-${i + 1}.html"><span>Topic ${i + 1}</span><strong>${esc(t)}</strong><small>${READY[i + 1] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
+page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="cards">\n${cards}\n</div>`);
+
+TOPICS.forEach((t, i) => {
+  const n = i + 1, heading = `Topic ${n}: ${t}`;
+  if (n === 3) {
+    page('topic-3.html', `${heading} · PP419`, heading, 'PP419', html,
+      '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets.js"></script>\n');
+  } else {
+    page(`topic-${n}.html`, `${heading} · PP419`, heading, 'PP419', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
+  }
+});

@@ -1,50 +1,131 @@
-const toc = document.getElementById('toc');
-const wide = matchMedia('(min-width:64rem)');
-const fit = () => { toc.open = wide.matches; };
-fit(); wide.addEventListener('change', fit);
-toc.addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) toc.open = false; });
+(() => {
+  const root = document.documentElement;
+  const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  const main = document.querySelector('main');
+  const heads = [...main.querySelectorAll('h2')];
 
-const button = document.getElementById('answers');
-button.addEventListener('click', () => {
-  const open = button.textContent.startsWith('Show');
-  document.querySelectorAll('main details').forEach(d => { d.open = open; });
-  button.textContent = open ? 'Hide all answers' : 'Show all answers';
-});
+  // Collapsible headings: each h2 and h3 folds everything up to the next heading of its level or higher
+  const folds = [];
+  const setFold = (h, open) => { h.foldBody.hidden = !open; h.setAttribute('aria-expanded', String(open)); };
+  for (const tag of ['H3', 'H2']) {
+    main.querySelectorAll(tag).forEach(h => {
+      const body = el('div', { class: 'body' });
+      while (h.nextSibling && !(h.nextSibling.tagName === 'H2' || h.nextSibling.tagName === tag)) body.append(h.nextSibling);
+      h.after(body); h.foldBody = body; folds.push(h);
+      h.classList.add('fold'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'true');
+      h.addEventListener('click', () => setFold(h, body.hidden));
+      h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFold(h, body.hidden); } });
+    });
+  }
 
-const heads = [...document.querySelectorAll('main h2')], links = [...toc.querySelectorAll('a')];
-const onScroll = () => {
-  let now = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 120) now = i; });
-  links.forEach((a, i) => a.classList.toggle('on', i === now));
-};
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Open whatever hides an element, then scroll to it
+  function reveal(node) {
+    folds.forEach(h => { if (h === node || h.foldBody.contains(node)) setFold(h, true); });
+    for (let d = node.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    node.scrollIntoView({ block: node.tagName === 'H2' ? 'start' : 'center' });
+  }
 
-const theme = document.getElementById('theme'), root = document.documentElement;
-theme.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode';
-theme.addEventListener('click', () => {
-  localStorage.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  location.reload(); // the flowchart is drawn once, so redraw the page in the new colours
-});
+  // Floating menu
+  const launch = el('button', { class: 'launch', type: 'button', 'aria-controls': 'menu' }, el('span', { class: 'burger' }), el('span', {}, 'Contents'), el('b'));
+  const close = el('button', { class: 'icon', type: 'button', 'aria-label': 'Minimise menu', title: 'Minimise menu' }, '–');
+  const menu = el('nav', { id: 'menu', 'aria-label': 'Contents' });
+  menu.append(el('div', { class: 'top' }, el('a', { href: 'index.html', class: 'home' }, '← All topics'), close));
+  const bar = el('div', { id: 'progress', 'aria-hidden': 'true' });
+  document.body.append(bar, menu, launch);
 
-// Collapsible headings: each h2 and h3 folds everything up to the next heading of its level or higher
-for (const tag of ['H3', 'H2']) {
-  document.querySelectorAll('main ' + tag).forEach(h => {
-    const body = document.createElement('div');
-    body.className = 'body';
-    while (h.nextSibling && !(h.nextSibling.tagName === 'H2' || h.nextSibling.tagName === tag)) body.append(h.nextSibling);
-    h.after(body);
-    h.classList.add('fold');
-    h.tabIndex = 0;
-    h.setAttribute('aria-expanded', 'true');
-    const flip = () => { body.hidden = !body.hidden; h.setAttribute('aria-expanded', String(!body.hidden)); };
-    h.addEventListener('click', flip);
-    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-  });
-}
-// A contents link opens the section it points to
-toc.addEventListener('click', e => {
-  const link = e.target.closest('a');
-  if (!link) return;
-  const h = document.getElementById(link.hash.slice(1));
-  if (h.getAttribute('aria-expanded') === 'false') h.click();
-  h.scrollIntoView();
-});
+  const wide = matchMedia('(min-width:72rem)');
+  const show = open => {
+    document.body.classList.toggle('menu-open', open);
+    launch.setAttribute('aria-expanded', String(open));
+  };
+  const toggle = open => { show(open); if (wide.matches) store('menu', open ? 'open' : 'min'); };
+  launch.addEventListener('click', () => toggle(true));
+  close.addEventListener('click', () => toggle(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const fit = () => show(wide.matches && store('menu') !== 'min' && heads.length > 0);
+  wide.addEventListener('change', fit);
+
+  const button = (label, onClick) => { const b = el('button', { type: 'button' }, label); b.addEventListener('click', () => onClick(b)); return b; };
+  const tools = el('div', { class: 'tools' });
+  const light = root.dataset.theme === 'light';
+  const themeButton = button(light ? 'Dark mode' : 'Light mode', () => { store('theme', light ? 'dark' : 'light'); location.reload(); });
+
+  let links = [], percent;
+  if (heads.length) {
+    const search = el('input', { type: 'search', placeholder: 'Search these notes', 'aria-label': 'Search these notes' });
+    const results = el('ul', { class: 'results' });
+    const list = el('ul', { class: 'outline' });
+    links = heads.map(h => {
+      const a = el('a', { href: '#' + h.id }, h.textContent);
+      a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + h.id); reveal(h); if (!wide.matches) show(false); });
+      list.append(el('li', {}, a)); return a;
+    });
+    percent = el('span');
+    const fill = el('i');
+    const meter = el('div', { class: 'meter' }, el('div', { class: 'track' }, fill), percent);
+    meter.fill = fill;
+
+    const collapse = button('Collapse all', b => {
+      const shut = b.textContent === 'Collapse all';
+      folds.forEach(h => setFold(h, !shut));
+      b.textContent = shut ? 'Expand all' : 'Collapse all';
+      if (shut) scrollTo(0, 0);
+    });
+    const answers = button('Show answers', b => {
+      const open = b.textContent === 'Show answers';
+      main.querySelectorAll('details').forEach(d => { d.open = open; });
+      b.textContent = open ? 'Hide answers' : 'Show answers';
+    });
+    tools.append(collapse, answers, themeButton);
+
+    // Search: paragraphs, list items, table rows, headings and questions
+    const blocks = [...main.querySelectorAll('h2,h3,p,li,tr,summary')].filter(n => !n.closest('.disclaimer,figure'))
+      .map(n => {
+        const copy = n.cloneNode(true);
+        copy.querySelectorAll('.katex-mathml').forEach(m => m.remove());
+        const text = (n.tagName === 'TR' ? [...copy.children].map(c => c.textContent).join(' · ') : copy.textContent).replace(/\s+/g, ' ').trim();
+        let section = null; for (const h of heads) if (h === n || h.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING) section = h;
+        return { n, text, section };
+      });
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      results.textContent = ''; list.hidden = q.length > 1;
+      if (q.length < 2) return;
+      const hits = blocks.filter(b => b.text.toLowerCase().includes(q));
+      results.append(el('li', { class: 'count' }, hits.length ? `${hits.length} match${hits.length > 1 ? 'es' : ''}${hits.length > 30 ? ', first 30 shown' : ''}` : 'No matches'));
+      hits.slice(0, 30).forEach(hit => {
+        const at = hit.text.toLowerCase().indexOf(q), from = Math.max(0, at - 30);
+        const b = button('', () => {
+          if (!wide.matches) show(false);
+          reveal(hit.n);
+          document.querySelectorAll('.found').forEach(f => f.classList.remove('found'));
+          hit.n.classList.add('found'); setTimeout(() => hit.n.classList.remove('found'), 2500);
+        });
+        b.append(el('small', {}, hit.section ? hit.section.textContent : 'Introduction'),
+          (from ? '…' : '') + hit.text.slice(from, at), el('mark', {}, hit.text.slice(at, at + q.length)), hit.text.slice(at + q.length, at + 60));
+        results.append(el('li', {}, b));
+      });
+    });
+    menu.append(search, meter, tools, list, results);
+
+    const onScroll = () => {
+      const max = root.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+      const label = Math.round(p * 100) + '%';
+      bar.style.width = meter.fill.style.width = label; percent.textContent = label; launch.querySelector('b').textContent = label;
+      let now = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) now = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === now));
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    new ResizeObserver(onScroll).observe(main);
+    onScroll();
+  } else {
+    // Home and placeholder pages: the menu lists the topics
+    const list = el('ul', { class: 'outline' });
+    ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls', 'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration']
+      .forEach((t, i) => list.append(el('li', {}, el('a', { href: `topic-${i + 1}.html` }, `${i + 1}. ${t}`))));
+    tools.append(themeButton);
+    menu.append(list, tools);
+  }
+  fit();
+})();
