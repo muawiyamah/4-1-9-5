@@ -144,9 +144,9 @@
 (() => {
   const c = document.querySelector('.particles'), ctx = c.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const rgb = document.documentElement.dataset.theme === 'light' ? '60,80,110' : '220,232,255';
+  const colour = getComputedStyle(document.documentElement).getPropertyValue('--head').trim(); // same green as the headings
   let w, h, dots = [];
-  const make = () => ({ x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 1.2, a: .1 + Math.random() * .25, dx: (Math.random() - .5) * .12, dy: -.03 - Math.random() * .1 });
+  const make = () => ({ x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 1.2, a: .15 + Math.random() * .25, dx: (Math.random() - .5) * .12, dy: -.03 - Math.random() * .1 });
   const size = () => {
     const d = devicePixelRatio || 1;
     w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -155,7 +155,7 @@
   };
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
-    for (const p of dots) { ctx.fillStyle = `rgba(${rgb},${p.a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    for (const p of dots) { ctx.fillStyle = colour; ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
   };
   const tick = () => {
     for (const p of dots) { p.x = (p.x + p.dx + w) % w; p.y = (p.y + p.dy + h) % h; }

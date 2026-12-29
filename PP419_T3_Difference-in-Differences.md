@@ -1207,45 +1207,7 @@ War damage clearly affected growth: heavily destroyed cities grew faster in the 
 
 ---
 
-## 12. Stata
-
-Variable names are placeholders. This code has not been run on the course dataset.
-
-```stata
-* Redding & Sturm set-up. year = end of each growth period
-drop if inlist(year, 1950, 1992, 2002)   // war years and post-reunification
-gen border   = dist < 75                 // treated group
-gen division = year >= 1960              // growth periods during division
-
-* 1. Baseline DiD with time dummies, clustered by city
-reg gpop i.border 1.border#1.division i.year, vce(cluster city)
-*    Expect about -0.746 on 1.border#1.division
-
-* 2. City fixed effects: same coefficient, different standard error
-xtset city year
-xtreg gpop 1.border#1.division i.year, fe vce(cluster city)
-
-* 3. DDD, data stacked by age group (young = 0/1)
-reg gpop i.border##i.division##i.young, vce(cluster city)
-```
-
-```stata
-* Dynamic event study, staggered timing. Base = -1, end periods binned
-gen rel   = year - first_treated         // missing if never treated
-gen lead3 = rel <= -3
-gen lead2 = rel == -2
-forvalues k = 0/3 {
-    gen lag`k' = rel == `k'
-}
-gen lag4  = rel >= 4 & !missing(rel)     // Stata treats missing as very large
-xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
-```
-
-**Binning** means grouping everything beyond the last lead or lag into one dummy. Without it, those distant observations would silently join the base period.
-
----
-
-## 13. Key papers
+## 12. Key papers
 
 | Paper | Question and design | Main finding | Why the course uses it |
 |---|---|---|---|
@@ -1257,7 +1219,7 @@ xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
 
 ---
 
-## 14. Definitions
+## 13. Definitions
 
 | Term | Definition |
 |---|---|
@@ -1282,7 +1244,7 @@ xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
 
 ---
 
-## 15. Self-test [practice]
+## 14. Self-test [practice]
 
 **1.** A city opens bus rapid transit corridors. The share commuting by car falls from 60% to 48% near the corridors and from 50% to 45% elsewhere. (a) Compute and interpret the DiD. (b) What happens if you add neighbourhood fixed effects in a balanced panel? (c) Which of these threatens the design: a national fuel price rise with equal effects everywhere; corridor areas always having been richer; new parking charges in corridor areas at opening?
 
@@ -1296,7 +1258,7 @@ xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
 
 ---
 
-## 16. Self-test answers
+## 15. Self-test answers
 
 > [!success]- **1.**
 > (a) $(48-60)-(45-50) = -7$. BRT cut car commuting by 7 **percentage points** near the corridors, if parallel trends holds.

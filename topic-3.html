@@ -1557,37 +1557,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <details class="question"><summary><strong>Q33.</strong> All 20 provinces raise the minimum wage on the same day. What control group could you use, and what must you believe?</summary><p>Workers paid well above the new minimum. Their employment would have moved in parallel with low-paid workers' employment, and the policy does not affect them.</p>
 </details>
 <hr>
-<h2 id="s13">12. Stata</h2>
-<p>Variable names are placeholders. This code has not been run on the course dataset.</p>
-<pre><code class="language-stata">* Redding &amp; Sturm set-up. year = end of each growth period
-drop if inlist(year, 1950, 1992, 2002)   // war years and post-reunification
-gen border   = dist &lt; 75                 // treated group
-gen division = year &gt;= 1960              // growth periods during division
-
-* 1. Baseline DiD with time dummies, clustered by city
-reg gpop i.border 1.border#1.division i.year, vce(cluster city)
-*    Expect about -0.746 on 1.border#1.division
-
-* 2. City fixed effects: same coefficient, different standard error
-xtset city year
-xtreg gpop 1.border#1.division i.year, fe vce(cluster city)
-
-* 3. DDD, data stacked by age group (young = 0/1)
-reg gpop i.border##i.division##i.young, vce(cluster city)
-</code></pre>
-<pre><code class="language-stata">* Dynamic event study, staggered timing. Base = -1, end periods binned
-gen rel   = year - first_treated         // missing if never treated
-gen lead3 = rel &lt;= -3
-gen lead2 = rel == -2
-forvalues k = 0/3 {
-    gen lag`k' = rel == `k'
-}
-gen lag4  = rel &gt;= 4 &amp; !missing(rel)     // Stata treats missing as very large
-xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
-</code></pre>
-<p><strong>Binning</strong> means grouping everything beyond the last lead or lag into one dummy. Without it, those distant observations would silently join the base period.</p>
-<hr>
-<h2 id="s14">13. Key papers</h2>
+<h2 id="s13">12. Key papers</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1631,7 +1601,7 @@ xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
 </tbody>
 </table></div>
 <hr>
-<h2 id="s15">14. Definitions</h2>
+<h2 id="s14">13. Definitions</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1715,14 +1685,14 @@ xtreg y lead3 lead2 lag0-lag4 i.year, fe vce(cluster unit)
 </tbody>
 </table></div>
 <hr>
-<h2 id="s16">15. Self-test [practice]</h2>
+<h2 id="s15">14. Self-test [practice]</h2>
 <p><strong>1.</strong> A city opens bus rapid transit corridors. The share commuting by car falls from 60% to 48% near the corridors and from 50% to 45% elsewhere. (a) Compute and interpret the DiD. (b) What happens if you add neighbourhood fixed effects in a balanced panel? (c) Which of these threatens the design: a national fuel price rise with equal effects everywhere; corridor areas always having been richer; new parking charges in corridor areas at opening?</p>
 <p><strong>2.</strong> The treated–control gap in growth is +0.2, +0.4 and −0.6 in three pre-periods and −1.0 afterwards. Compute the effect using (a) all pre-periods as the base and (b) only the last one. What would (b) do to the graph?</p>
 <p><strong>3.</strong> In which of these is OLS at risk from the problem in section 7? (i) A minimum wage rise hits 20 provinces in 2012. (ii) Provinces adopt in 2005, 2009, 2014 or never, and effects build up. (iii) Fifty districts start a pilot in the same month, with very different effects.</p>
 <p><strong>4.</strong> Employment near new transit corridors rises 6% relative to the rest of the city. The mayor announces that city employment rose because of the corridors. What is the main problem, which way does it push the estimate, and what would you do?</p>
 <p><strong>5.</strong> In 2018 a region introduces free school meals for primary pupils and, in the same year, recruits better teachers for all its schools. You have test scores for primary and secondary pupils there and in other regions, before and after. Set up a DDD, name the coefficient you want, and judge both assumptions.</p>
 <hr>
-<h2 id="s17">16. Self-test answers</h2>
+<h2 id="s16">15. Self-test answers</h2>
 <details class="success"><summary><strong>1.</strong></summary><p>(a) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>48</mn><mo>−</mo><mn>60</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>45</mn><mo>−</mo><mn>50</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">(48-60)-(45-50) = -7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">48</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">60</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">45</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">7</span></span></span></span>. BRT cut car commuting by 7 <strong>percentage points</strong> near the corridors, if parallel trends holds.<br>
 (b) The estimate is unchanged. The standard error changes.<br>
 (c) Only the parking charges: they vary over time <em>and</em> across groups. The fuel price is common and the income gap is fixed. If corridor areas were more car-dependent, the fuel price could have <em>different</em> effects and would then be a threat too.</p>
