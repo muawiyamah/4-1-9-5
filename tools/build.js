@@ -56,6 +56,7 @@ ${nav}
 ${html}
 </main>
 </div>
+<script src="assets/widgets.js"></script>
 <script src="assets/page.js"></script>
 <script src="assets/mermaid.min.js"></script>
 <script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==='light'?'neutral':'dark'});</script>
