@@ -7,14 +7,13 @@
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
 </head><body><header><h1>Topic 3: Difference-in-Differences</h1><p>PP419</p></header>
 <div class="layout">
-<nav><details id="toc"><summary>Contents</summary><button id="answers" type="button">Show all answers</button> <button id="theme" type="button">Light mode</button><ul><li><a href="#s1">0. The topic at a glance</a></li><li><a href="#s2">1. Why we need DiD</a></li><li><a href="#s3">2. Estimand, estimator and regression</a></li><li><a href="#s4">3. Parallel trends</a></li><li><a href="#s5">4. Case study: Redding &amp; Sturm (2008)</a></li><li><a href="#s6">5. Choosing the control group</a></li><li><a href="#s7">6. Event studies</a></li><li><a href="#s8">7. Staggered adoption and heterogeneous effects</a></li><li><a href="#s9">8. Triple differences (DDD)</a></li><li><a href="#s10">9. Inference</a></li><li><a href="#s11">10. Putting it together</a></li><li><a href="#s12">11. Worked through in our session</a></li><li><a href="#s13">12. Stata</a></li><li><a href="#s14">13. Key papers</a></li><li><a href="#s15">14. Definitions</a></li><li><a href="#s16">15. Where your sources disagree</a></li><li><a href="#s17">16. Links</a></li><li><a href="#s18">17. Self-test [practice]</a></li><li><a href="#s19">18. Self-test answers</a></li></ul></details></nav>
+<nav><details id="toc"><summary>Contents</summary><button id="answers" type="button">Show all answers</button> <button id="theme" type="button">Light mode</button><ul><li><a href="#s1">0. The topic at a glance</a></li><li><a href="#s2">1. Why we need DiD</a></li><li><a href="#s3">2. Estimand, estimator and regression</a></li><li><a href="#s4">3. Parallel trends</a></li><li><a href="#s5">4. Case study: Redding &amp; Sturm (2008)</a></li><li><a href="#s6">5. Choosing the control group</a></li><li><a href="#s7">6. Event studies</a></li><li><a href="#s8">7. Staggered adoption and heterogeneous effects</a></li><li><a href="#s9">8. Triple differences (DDD)</a></li><li><a href="#s10">9. Inference</a></li><li><a href="#s11">10. Putting it together</a></li><li><a href="#s12">11. Extra worked examples</a></li><li><a href="#s13">12. Stata</a></li><li><a href="#s14">13. Key papers</a></li><li><a href="#s15">14. Definitions</a></li><li><a href="#s16">15. Self-test [practice]</a></li><li><a href="#s17">16. Self-test answers</a></li></ul></details></nav>
 <main>
 
 <blockquote>
-<p><strong>How this note works:</strong> each section teaches the material in full, then ends with a short <strong>Check yourself</strong> block. Read first, recall second.<br>
-<strong>Sources:</strong> Topic 3 slides (cited as &quot;s.&quot;), Lectures 4 and 5 (22 and 29 Oct 2026), the DDD part of the prior-year lecture (13 Nov 2025), Exercise 5, Redding &amp; Sturm (2008), Topic 6 slides, Bertrand, Duflo &amp; Mullainathan (2004), your PP455 notes. Section 11 comes from our working session.<br>
-<strong>No past-paper questions or solutions are in this file.</strong> They are in <em>PP419_T3_Exam-Bank</em>, so you can use this note for audio without spoiling the papers.<br>
-<strong>Labels:</strong> [outside] = not in the PP419 materials. [PP455] = from last year's note. [my reading] = follows from the material but is not stated in it. [practice] = example written for this note. [beyond syllabus] = optional depth.</p>
+<p><strong>How these notes work:</strong> each section teaches the material in full, then ends with a short <strong>Check yourself</strong> block. Read first, recall second.<br>
+<strong>Sources:</strong> Topic 3 slides (cited as &quot;s.&quot;), Lectures 4 and 5 (22 and 29 Oct 2026), the DDD part of the prior-year lecture (13 Nov 2025), Exercise 5, Redding &amp; Sturm (2008), Topic 6 slides, Bertrand, Duflo &amp; Mullainathan (2004) and PP455.<br>
+<strong>Labels:</strong> [outside] = not in the PP419 materials. [PP455] = from PP455. [interpretation] = follows from the material but is not stated in it. [practice] = invented example. [beyond syllabus] = optional depth.</p>
 </blockquote>
 <hr>
 <h2 id="s1">0. The topic at a glance</h2>
@@ -27,13 +26,13 @@
 <li>That assumption is about something nobody observes. It cannot be tested, only supported with evidence. Most of a good DiD paper is that evidence.</li>
 <li>With several periods you can look at pre-trends and trace how effects develop: <strong>event studies</strong>.</li>
 <li>If units are treated at different times <em>and</em> effects vary, the standard regression can be biased even when parallel trends holds.</li>
-<li>If parallel trends looks doubtful, you can choose better controls (matching), subtract out the confounder (DDD), or use synthetic controls (<em>PP419_T4_Synthetic-Controls</em>).</li>
+<li>If parallel trends looks doubtful, you can choose better controls (matching), subtract out the confounder (DDD), or use synthetic controls.</li>
 </ol>
 <h3>0.2 What PP419 adds to PP455</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>You already have</th>
+<th>PP455 covered</th>
 <th>PP419 adds</th>
 </tr>
 </thead>
@@ -209,9 +208,9 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <ul>
 <li>The panel is <strong>balanced</strong>: every unit is observed in every period.</li>
 <li>There are <strong>no additional control variables</strong>.</li>
-<li>Treated units are all treated <strong>at the same time</strong>. [my reading: with staggered timing there is no single &quot;after&quot; dummy to replace]</li>
+<li>Treated units are all treated <strong>at the same time</strong>. [interpretation: with staggered timing there is no single &quot;after&quot; dummy to replace]</li>
 </ul>
-<p>It is <em>not</em> because the outcome is a growth rate, which is a tempting wrong answer. It works in levels too. I checked the first two conditions on simulated data: breaking either one makes the four versions diverge.</p>
+<p>It is <em>not</em> because the outcome is a growth rate, which is a tempting wrong answer. It works in levels too. On simulated data, breaking either of the first two conditions makes the four versions diverge.</p>
 <h4>What does change</h4>
 <p>The <strong>standard error</strong>. Fixed effects soak up variation that would otherwise be in the error term, which lowers it. They also use up degrees of freedom, which raises it. With 119 cities you replace 1 parameter with 118. Which force wins is an empirical matter.</p>
 <h4>What this means for credibility</h4>
@@ -274,7 +273,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <h3>3.3 Levels, logs and growth rates</h3>
 <p>Parallel trends in one unit of measurement is not parallel trends in another.</p>
 <p><strong>Levels against logs.</strong> [PP455] Youth unemployment falls from 30% to 20%, while older workers' falls from 10% to 5%. In percentage points the DiD is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">-10-(-5) = -5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">5</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">5</span></span></span></span>: youth gained more. In logs it is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>20</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo stretchy="false">)</mo><mo>−</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.41</mn><mo>+</mo><mn>0.69</mn><mo>=</mo><mo>+</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">\ln(20/30)-\ln(5/10) = -0.41+0.69 = +0.29</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">20/30</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord">5/10</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.41</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.69</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">0.29</span></span></span></span>: youth gained less. The sign flips because the starting levels are so different. You have to argue for the metric that makes equal changes plausible.</p>
-<p><strong>Growth rates.</strong> Redding &amp; Sturm use population <em>growth</em> as the outcome. The assumption is then that the <strong>gap in growth rates</strong> would have stayed at its pre-war level. [my reading of their equation] Two things follow:</p>
+<p><strong>Growth rates.</strong> Redding &amp; Sturm use population <em>growth</em> as the outcome. The assumption is then that the <strong>gap in growth rates</strong> would have stayed at its pre-war level. [interpretation of their equation] Two things follow:</p>
 <ul>
 <li>A non-zero pre-war gap would not in itself violate the assumption. What would worry you is an <em>unstable</em> gap.</li>
 <li>Finding a gap close to zero is stronger evidence, because then the population <em>levels</em> were also moving in parallel.</li>
@@ -406,7 +405,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </details>
 <hr>
 <h2 id="s5">4. Case study: Redding &amp; Sturm (2008)</h2>
-<p><em>The Costs of Remoteness: Evidence from German Division and Reunification</em>, American Economic Review. This is the course's central DiD paper and returns in <em>PP419_T7_Calibration</em>.</p>
+<p><em>The Costs of Remoteness: Evidence from German Division and Reunification</em>, American Economic Review. This is the course's central DiD paper.</p>
 <h3>4.1 The question and the idea</h3>
 <p>Do places prosper because they are close to other markets? Rich regions tend to have good market access, but they also tend to have good institutions, climate and history, so a cross-section cannot separate them.</p>
 <p>The paper uses a shock that changed market access and little else. After the Second World War, Germany was split almost down the middle. Two states were founded in 1949, and from 1952 the border was physically sealed. A city such as Kassel had been at the centre of an integrated country and was now at its edge.</p>
@@ -645,7 +644,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>The authors expected a smaller effect. East Germany was much poorer and smaller than what had been lost in the 1940s, border subsidies were phased out by 1994, and business links take time to rebuild. A weak result in the predicted direction is mild support, not strong confirmation.</p>
 <h3>4.11 Verdict</h3>
 <p><strong>Convincing:</strong> the border's location is unrelated to city prospects, pre-war paths are similar on average, the effect fades with distance, and the size pattern fits the theory while contradicting the main unobserved rival.</p>
-<p><strong>Less convincing:</strong> the pre-war sub-periods are uneven, with only 20 treated cities; fear of war is excluded only indirectly; and the controls are partly treated. [my reading]</p>
+<p><strong>Less convincing:</strong> the pre-war sub-periods are uneven, with only 20 treated cities; fear of war is excluded only indirectly; and the controls are partly treated. [interpretation]</p>
 <h3>Check yourself: section 4</h3>
 <details class="question"><summary><strong>Q10.</strong> Give the design in one breath: units, treatment, control, outcome, estimand.</summary><p>119 West German cities; 20 within 75 km of the East–West border; 99 others; annualised population growth; the effect of division on border cities relative to other West German cities (a TOT).</p>
 </details>
@@ -689,7 +688,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>It works only on characteristics measured <strong>before</strong> treatment. Matching on later values would condition on outcomes of the treatment.</li>
 <li>With a <strong>single</strong> pre-period you can match on levels but not on trends. You are then assuming that similar levels imply similar growth.</li>
 </ul>
-<p><strong>A detail in Table 4.</strong> When cities are matched only on population or total employment, the Border coefficient becomes positive and significant (about 0.31 and 0.34), so matched pairs differed in pre-war growth. Matching on 28 sectors brings it back to about 0.08. Similar size did not guarantee similar dynamics, but similar structure did better. [my reading]</p>
+<p><strong>A detail in Table 4.</strong> When cities are matched only on population or total employment, the Border coefficient becomes positive and significant (about 0.31 and 0.34), so matched pairs differed in pre-war growth. Matching on 28 sectors brings it back to about 0.08. Similar size did not guarantee similar dynamics, but similar structure did better. [interpretation]</p>
 <h3>5.3 Matching with DiD, or synthetic control?</h3>
 <p>Both improve the comparison group using pre-treatment characteristics, and both can include past values of the outcome.</p>
 <div class="scroll"><table>
@@ -765,7 +764,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>You hope for an estimate that is small and clearly insignificant. A significant placebo effect means the design manufactures effects, which undermines the main result.</p>
 <p><strong>Rule for placebo places: leave out the units that were really treated.</strong> If they stay in the comparison group, their real effect shifts it, and the placebo unit will appear to move in the <em>opposite</em> direction.</p>
 <h3>5.6 Which control variables to add</h3>
-<p><strong>Do not add anything the treatment can change.</strong> In Redding &amp; Sturm, controlling for post-war wages or house prices would be a mistake. Falling wages and prices are <em>how</em> lost market access works, so holding them fixed removes part of the effect. These are <strong>bad controls</strong> (<em>PP419_T1_Causal-Inference</em>).</p>
+<p><strong>Do not add anything the treatment can change.</strong> In Redding &amp; Sturm, controlling for post-war wages or house prices would be a mistake. Falling wages and prices are <em>how</em> lost market access works, so holding them fixed removes part of the effect. These are <strong>bad controls</strong>.</p>
 <p><strong>Safer:</strong> a characteristic measured <em>before</em> treatment, interacted with time dummies. For example, 1939 coal share × year allows coal cities to follow their own path in every period. Without the interaction it does nothing useful, because fixed differences are already gone.</p>
 <p><strong>The limit:</strong> each characteristic uses one coefficient per period. With 28 sectors, that would absorb almost all the variation. This is why the paper matches on sectors instead of controlling for them.</p>
 <h3>Check yourself: section 5</h3>
@@ -832,7 +831,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>By convention, 0 is the first treated period and −1 the last untreated one. Then estimate one coefficient for each relative period, leaving out −1:</p>
 <p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>δ</mi><mi>t</mi></msub><mo>+</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo mathvariant="normal">≠</mo><mo>−</mo><mn>1</mn></mrow></munder><msub><mi>γ</mi><mi>k</mi></msub><mtext> </mtext><mn>1</mn><mo stretchy="false">[</mo><msub><mtext>relative time</mtext><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>k</mi><mo stretchy="false">]</mo><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{it} = \alpha_i + \delta_t + \sum_{k \neq -1} \gamma_k \, 1[\text{relative time}_{it} = k] + u_{it}
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.4882em;vertical-align:-1.4382em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8479em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight"><span class="mrel mtight"><span class="mord vbox mtight"><span class="thinbox mtight"><span class="rlap mtight"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord mtight"><span class="mrel mtight"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak mtight"></span><span class="mrel mtight">=</span></span><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4382em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord"><span class="mord text"><span class="mord">relative time</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
-<p>(The slides describe this in words; the equation is my notation.)</p>
+<p>(The slides describe this in words; the equation is added here.)</p>
 <ul>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k \geq 0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>: the effect <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span> periods after treatment began.</li>
 <li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\gamma_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0556em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k \leq -2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>: placebo effects, used to assess pre-trends.</li>
@@ -850,7 +849,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </ol>
 <h3>6.5 Three practical points</h3>
 <p><strong>The base period deserves an argument.</strong> Using −1 is conventional. If that period was unusual, every coefficient shifts, as in section 4.7.</p>
-<p><strong>Long horizons are fragile.</strong> Late adopters are observed for only a few periods after treatment, so the far-right coefficients rest on early adopters alone. Intervals tend to widen, and the <em>set of units</em> behind each point changes along the graph. [last point: my reading]</p>
+<p><strong>Long horizons are fragile.</strong> Late adopters are observed for only a few periods after treatment, so the far-right coefficients rest on early adopters alone. Intervals tend to widen, and the <em>set of units</em> behind each point changes along the graph. [last point: interpretation]</p>
 <p><strong>Treatment can switch off.</strong> If a policy is repealed, you can return the unit to untreated status, or keep it as treated if you think effects linger. That is a judgement about the setting, not a technical rule.</p>
 <h3>6.6 Who is the control group?</h3>
 <p>With staggered timing, the comparison group includes:</p>
@@ -926,7 +925,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <p>Their effects are clearly heterogeneous: by decade, by distance and by city size. But all 20 border cities are treated at once, so there are no already-treated units to act as controls. Heterogeneity then only means that you are estimating an average, and you can see this in Table 2:</p>
 <p class="katex-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo>−</mo><mn>1.249</mn><mo>−</mo><mn>0.699</mn><mo>−</mo><mn>0.640</mn><mo>−</mo><mn>0.397</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mo>−</mo><mn>0.746</mn></mrow><annotation encoding="application/x-tex">\frac{-1.249 - 0.699 - 0.640 - 0.397}{4} = -0.746
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">1.249</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.699</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.640</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.397</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.746</span></span></span></span></span></p>
-<p>The headline estimate is exactly the average of the four decade effects. [my calculation] The average hides the dynamics but is not distorted by them.</p>
+<p>The headline estimate is exactly the average of the four decade effects. [calculation] The average hides the dynamics but is not distorted by them.</p>
 <p><strong>So heterogeneity alone is not a reason to abandon OLS.</strong> It tells you to report effects by period or by group, not that the average is wrong.</p>
 <h3>7.5 The new estimators</h3>
 <p>Several papers propose estimators that are robust to heterogeneous effects. The course's reference is <strong>Borusyak, Jaravel &amp; Spiess (2024)</strong>. They all avoid using already-treated units as controls.</p>
@@ -982,7 +981,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li><strong>The treatment affects only one of the two subgroups.</strong> Otherwise you subtract part of the effect you want.</li>
 <li><strong>The confounder affects both subgroups equally.</strong> Otherwise you subtract the wrong amount.</li>
 </ol>
-<p>Put together, this is parallel trends in <em>gaps</em>: without treatment, the gap between the two subgroups would have changed by the same amount in treated and control places. [my reading] That can hold even when parallel trends fails for each subgroup separately, and this is the point of doing it.</p>
+<p>Put together, this is parallel trends in <em>gaps</em>: without treatment, the gap between the two subgroups would have changed by the same amount in treated and control places. [interpretation] That can hold even when parallel trends fails for each subgroup separately, and this is the point of doing it.</p>
 <h3>8.3 Example 1: fear of war in Redding &amp; Sturm</h3>
 <p>The course uses this to show the logic <em>and</em> how it can fail. The paper itself does not do it.</p>
 <p><strong>The idea.</strong> Suppose people left border cities partly out of fear. Split the population by age:</p>
@@ -1087,7 +1086,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </details>
 <hr>
 <h2 id="s10">9. Inference</h2>
-<p>Section 3 was about bias in the estimate. This section is about whether you can trust its standard error. More in <em>PP419_T6_Non-Standard-Standard-Errors</em>.</p>
+<p>Section 3 was about bias in the estimate. This section is about whether you can trust its standard error.</p>
 <h3>9.1 Why ordinary standard errors fail</h3>
 <p>OLS standard errors assume that every observation brings new information. In a panel that is false. If a large plant closes in a city, its growth is low for years, so the errors for that city are correlated over time.</p>
 <p>Bertrand, Duflo &amp; Mullainathan (2004) give three reasons why DiD is especially exposed:</p>
@@ -1119,7 +1118,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <li>Clustered standard errors are biased <strong>downward</strong>, often badly.</li>
 <li>You cannot separate the treatment from anything else that happened to that one unit.</li>
 </ul>
-<p>The problem is worst with one treated unit and still matters with a handful. Conley &amp; Taber (2011) is the reference on the reading list. The usual answer is <em>PP419_T4_Synthetic-Controls</em>, which builds a better comparison <em>and</em> judges significance by comparing the effect with placebo effects for untreated units.</p>
+<p>The problem is worst with one treated unit and still matters with a handful. Conley &amp; Taber (2011) is the reference on the reading list. The usual answer is synthetic control, which builds a better comparison <em>and</em> judges significance by comparing the effect with placebo effects for untreated units.</p>
 <h3>Check yourself: section 9</h3>
 <details class="question"><summary><strong>Q28.</strong> Why is DiD especially vulnerable to understated standard errors?</summary><p>Long panels, outcomes that are correlated over time, and a treatment dummy that hardly changes within a unit.</p>
 </details>
@@ -1197,8 +1196,8 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </tbody>
 </table></div>
 <hr>
-<h2 id="s12">11. Worked through in our session</h2>
-<p>This section collects the examples we used while working through the topic, with the reasoning each one was for. All settings are invented for practice unless a paper is named. Read it alongside the section given in brackets.</p>
+<h2 id="s12">11. Extra worked examples</h2>
+<p>More examples, with the reasoning each one is for. All settings are invented for practice unless a paper is named. Read it alongside the section given in brackets.</p>
 <h3>11.1 Naming a threat: the BRT corridors (section 3)</h3>
 <p><strong>The setting.</strong> A city opens bus rapid transit corridors in 2015. You compare yearly employment in neighbourhoods near and far from them, 2008 to 2022, with neighbourhood and year fixed effects. Pre-trends are flat.</p>
 <p><strong>What a complete answer contains.</strong> Say <em>what</em> changed, <em>when</em>, and <em>why it hit the near group differently</em>. &quot;Something changed in 2015 that affected the two groups differently&quot; is only the definition of a violation. An example names the thing.</p>
@@ -1467,7 +1466,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </tr>
 </tbody>
 </table></div>
-<p>[my calculation on invented data]</p>
+<p>[calculation on invented data]</p>
 <h3>11.6 Two links, again: war damage in Redding &amp; Sturm (sections 3.6 and 4.8)</h3>
 <p>An omitted factor biases a DiD only if it <strong>differs between the groups</strong> <em>and</em> <strong>affects the outcome</strong>. Something can matter a great deal and still not be a confounder. Rain that falls equally on both sets of farms does not bias a study of irrigation.</p>
 <p>War damage clearly affected growth: heavily destroyed cities grew faster in the 1950s as they rebuilt. But border cities had only marginally <em>less</em> destruction than others, and the difference is not significant. So controlling for it barely moves the estimate: −0.746 becomes −0.737 with rubble and −0.656 with destroyed dwellings.</p>
@@ -1557,7 +1556,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 </details>
 <hr>
 <h2 id="s13">12. Stata</h2>
-<p>Variable names are placeholders. I have not run this code on the course dataset.</p>
+<p>Variable names are placeholders. This code has not been run on the course dataset.</p>
 <pre><code class="language-stata">* Redding &amp; Sturm set-up. year = end of each growth period
 drop if inlist(year, 1950, 1992, 2002)   // war years and post-reunification
 gen border   = dist &lt; 75                 // treated group
@@ -1644,7 +1643,6 @@ did_imputation y unit year first_treated, horizons(0/4) pretrends(3) autosample
 </tr>
 </tbody>
 </table></div>
-<p><em>Mastering 'Metrics</em> ch. 5, Schmidheiny &amp; Siegloch, Borusyak et al., Freyaldenhoven et al. and Athey &amp; Imbens are <strong>not in the project files</strong>, so I have not read them. What is said about them here comes from the slides and lectures or is marked [outside].</p>
 <hr>
 <h2 id="s15">14. Definitions</h2>
 <div class="scroll"><table>
@@ -1730,70 +1728,14 @@ did_imputation y unit year first_treated, horizons(0/4) pretrends(3) autosample
 </tbody>
 </table></div>
 <hr>
-<h2 id="s16">15. Where your sources disagree</h2>
-<p>Trust the paper over the transcribed class notes.</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Says</th>
-<th>Check</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Exercise 5 notes</td>
-<td>Border dummy &quot;t-stat = 0.354&quot;</td>
-<td>That is the <strong>p-value</strong>. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.129</mn><mi mathvariant="normal">/</mi><mn>0.139</mn><mo>≈</mo><mn>0.93</mn></mrow><annotation encoding="application/x-tex">t = 0.129/0.139 \approx 0.93</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.129/0.139</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.93</span></span></span></span></td>
-</tr>
-<tr>
-<td>Exercise 5 notes</td>
-<td>1980s effect −0.30</td>
-<td>Table 2: <strong>−0.397</strong></td>
-</tr>
-<tr>
-<td>Exercise 5 notes</td>
-<td>Robustness check uses 15,000 people in 2002, or a 2010 threshold</td>
-<td>Paper: at least <strong>50,000 in 2002</strong></td>
-</tr>
-<tr>
-<td>Exercise 5 notes</td>
-<td>Effect of refugees on growth is ambiguous</td>
-<td>Table 5: <strong>negative in the 1950s</strong>, weakly positive in the 1970s</td>
-</tr>
-<tr>
-<td>Lecture 5</td>
-<td>Border cities ended up &quot;30% smaller&quot;</td>
-<td>The figure shows 0.3 <em>index points</em>, which is not a percentage. The paper says &quot;around one-third&quot;. Compounding −0.746 pp over 38 years gives about 25% [my calculation]. Lead with the annual figure</td>
-</tr>
-<tr>
-<td>PP455 note</td>
-<td>TWFE is useful when treatment is staggered</td>
-<td>Only with constant effects (section 7)</td>
-</tr>
-</tbody>
-</table></div>
-<hr>
-<h2 id="s17">16. Links</h2>
-<ul>
-<li><em>PP419_T1_Causal-Inference</em>: TOT, omitted variable bias, bad controls.</li>
-<li><em>PP419_T2_Experiments</em>: what DiD is imitating. A staggered roll-out resembles a phase-in design, but its timing is not random.</li>
-<li><em>PP419_T4_Synthetic-Controls</em>: for one treated unit or weak pre-trends.</li>
-<li><em>PP419_T5_Regression-Discontinuity</em>: continuity at a threshold instead of parallel trends.</li>
-<li><em>PP419_T6_Non-Standard-Standard-Errors</em>: clustering in full.</li>
-<li><em>PP419_T7_Calibration</em>: the second half of Redding &amp; Sturm, and aggregate effects.</li>
-<li><em>PP419_T3_Exam-Bank</em>: past-paper questions on this topic.</li>
-<li><em>PP455_T4_T5-_DiD</em>, <em>PP455_T3_Panel_FE_Review</em>: foundations.</li>
-</ul>
-<hr>
-<h2 id="s18">17. Self-test [practice]</h2>
+<h2 id="s16">15. Self-test [practice]</h2>
 <p><strong>1.</strong> A city opens bus rapid transit corridors. The share commuting by car falls from 60% to 48% near the corridors and from 50% to 45% elsewhere. (a) Compute and interpret the DiD. (b) What happens if you add neighbourhood fixed effects in a balanced panel? (c) Which of these threatens the design: a national fuel price rise with equal effects everywhere; corridor areas always having been richer; new parking charges in corridor areas at opening?</p>
 <p><strong>2.</strong> The treated–control gap in growth is +0.2, +0.4 and −0.6 in three pre-periods and −1.0 afterwards. Compute the effect using (a) all pre-periods as the base and (b) only the last one. What would (b) do to the graph?</p>
 <p><strong>3.</strong> In which of these is OLS at risk from the problem in section 7? (i) A minimum wage rise hits 20 provinces in 2012. (ii) Provinces adopt in 2005, 2009, 2014 or never, and effects build up. (iii) Fifty districts start a pilot in the same month, with very different effects.</p>
 <p><strong>4.</strong> Employment near new transit corridors rises 6% relative to the rest of the city. The mayor announces that city employment rose because of the corridors. What is the main problem, which way does it push the estimate, and what would you do?</p>
 <p><strong>5.</strong> In 2018 a region introduces free school meals for primary pupils and, in the same year, recruits better teachers for all its schools. You have test scores for primary and secondary pupils there and in other regions, before and after. Set up a DDD, name the coefficient you want, and judge both assumptions.</p>
 <hr>
-<h2 id="s19">18. Self-test answers</h2>
+<h2 id="s17">16. Self-test answers</h2>
 <details class="success"><summary><strong>1.</strong></summary><p>(a) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>48</mn><mo>−</mo><mn>60</mn><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mn>45</mn><mo>−</mo><mn>50</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">(48-60)-(45-50) = -7</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">48</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">60</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">45</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">7</span></span></span></span>. BRT cut car commuting by 7 <strong>percentage points</strong> near the corridors, if parallel trends holds.<br>
 (b) The estimate is unchanged. The standard error changes.<br>
 (c) Only the parking charges: they vary over time <em>and</em> across groups. The fuel price is common and the income gap is fixed. If corridor areas were more car-dependent, the fuel price could have <em>different</em> effects and would then be a threat too.</p>

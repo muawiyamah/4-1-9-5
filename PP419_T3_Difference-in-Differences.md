@@ -1,17 +1,8 @@
----
-course: PP419
-topic: 3
-title: Difference-in-Differences
-status: third draft (session examples added)
-tags: [PP419, difference-in-differences, event-studies, parallel-trends, DDD]
----
-
 # PP419 Topic 3: Difference-in-Differences
 
-> **How this note works:** each section teaches the material in full, then ends with a short **Check yourself** block. Read first, recall second.
-> **Sources:** Topic 3 slides (cited as "s."), Lectures 4 and 5 (22 and 29 Oct 2026), the DDD part of the prior-year lecture (13 Nov 2025), Exercise 5, Redding & Sturm (2008), Topic 6 slides, Bertrand, Duflo & Mullainathan (2004), your PP455 notes. Section 11 comes from our working session.
-> **No past-paper questions or solutions are in this file.** They are in [[PP419_T3_Exam-Bank]], so you can use this note for audio without spoiling the papers.
-> **Labels:** [outside] = not in the PP419 materials. [PP455] = from last year's note. [my reading] = follows from the material but is not stated in it. [practice] = example written for this note. [beyond syllabus] = optional depth.
+> **How these notes work:** each section teaches the material in full, then ends with a short **Check yourself** block. Read first, recall second.
+> **Sources:** Topic 3 slides (cited as "s."), Lectures 4 and 5 (22 and 29 Oct 2026), the DDD part of the prior-year lecture (13 Nov 2025), Exercise 5, Redding & Sturm (2008), Topic 6 slides, Bertrand, Duflo & Mullainathan (2004) and PP455.
+> **Labels:** [outside] = not in the PP419 materials. [PP455] = from PP455. [interpretation] = follows from the material but is not stated in it. [practice] = invented example. [beyond syllabus] = optional depth.
 
 ---
 
@@ -26,11 +17,11 @@ tags: [PP419, difference-in-differences, event-studies, parallel-trends, DDD]
 5. That assumption is about something nobody observes. It cannot be tested, only supported with evidence. Most of a good DiD paper is that evidence.
 6. With several periods you can look at pre-trends and trace how effects develop: **event studies**.
 7. If units are treated at different times *and* effects vary, the standard regression can be biased even when parallel trends holds.
-8. If parallel trends looks doubtful, you can choose better controls (matching), subtract out the confounder (DDD), or use synthetic controls ([[PP419_T4_Synthetic-Controls]]).
+8. If parallel trends looks doubtful, you can choose better controls (matching), subtract out the confounder (DDD), or use synthetic controls.
 
 ### 0.2 What PP419 adds to PP455
 
-| You already have | PP419 adds |
+| PP455 covered | PP419 adds |
 |---|---|
 | The 2×2 table and the dummy regression | Four specifications that give the *same* number, and when they stop doing so |
 | "Parallel trends can't be tested" | Naming the violation in a *particular* setting and designing evidence against it |
@@ -159,9 +150,9 @@ All four of these give the same point estimate, to machine precision:
 
 - The panel is **balanced**: every unit is observed in every period.
 - There are **no additional control variables**.
-- Treated units are all treated **at the same time**. [my reading: with staggered timing there is no single "after" dummy to replace]
+- Treated units are all treated **at the same time**. [interpretation: with staggered timing there is no single "after" dummy to replace]
 
-It is *not* because the outcome is a growth rate, which is a tempting wrong answer. It works in levels too. I checked the first two conditions on simulated data: breaking either one makes the four versions diverge.
+It is *not* because the outcome is a growth rate, which is a tempting wrong answer. It works in levels too. On simulated data, breaking either of the first two conditions makes the four versions diverge.
 
 #### What does change
 
@@ -220,7 +211,7 @@ Parallel trends in one unit of measurement is not parallel trends in another.
 
 **Levels against logs.** [PP455] Youth unemployment falls from 30% to 20%, while older workers' falls from 10% to 5%. In percentage points the DiD is $-10-(-5) = -5$: youth gained more. In logs it is $\ln(20/30)-\ln(5/10) = -0.41+0.69 = +0.29$: youth gained less. The sign flips because the starting levels are so different. You have to argue for the metric that makes equal changes plausible.
 
-**Growth rates.** Redding & Sturm use population *growth* as the outcome. The assumption is then that the **gap in growth rates** would have stayed at its pre-war level. [my reading of their equation] Two things follow:
+**Growth rates.** Redding & Sturm use population *growth* as the outcome. The assumption is then that the **gap in growth rates** would have stayed at its pre-war level. [interpretation of their equation] Two things follow:
 
 - A non-zero pre-war gap would not in itself violate the assumption. What would worry you is an *unstable* gap.
 - Finding a gap close to zero is stronger evidence, because then the population *levels* were also moving in parallel.
@@ -303,7 +294,7 @@ No single row is enough. A convincing paper lists the most dangerous rival expla
 
 ## 4. Case study: Redding & Sturm (2008)
 
-*The Costs of Remoteness: Evidence from German Division and Reunification*, American Economic Review. This is the course's central DiD paper and returns in [[PP419_T7_Calibration]].
+*The Costs of Remoteness: Evidence from German Division and Reunification*, American Economic Review. This is the course's central DiD paper.
 
 ### 4.1 The question and the idea
 
@@ -506,7 +497,7 @@ The authors expected a smaller effect. East Germany was much poorer and smaller 
 
 **Convincing:** the border's location is unrelated to city prospects, pre-war paths are similar on average, the effect fades with distance, and the size pattern fits the theory while contradicting the main unobserved rival.
 
-**Less convincing:** the pre-war sub-periods are uneven, with only 20 treated cities; fear of war is excluded only indirectly; and the controls are partly treated. [my reading]
+**Less convincing:** the pre-war sub-periods are uneven, with only 20 treated cities; fear of war is excluded only indirectly; and the controls are partly treated. [interpretation]
 
 ### Check yourself: section 4
 
@@ -569,7 +560,7 @@ Then choose the candidate with the smallest $D_{ij}$.
 - It works only on characteristics measured **before** treatment. Matching on later values would condition on outcomes of the treatment.
 - With a **single** pre-period you can match on levels but not on trends. You are then assuming that similar levels imply similar growth.
 
-**A detail in Table 4.** When cities are matched only on population or total employment, the Border coefficient becomes positive and significant (about 0.31 and 0.34), so matched pairs differed in pre-war growth. Matching on 28 sectors brings it back to about 0.08. Similar size did not guarantee similar dynamics, but similar structure did better. [my reading]
+**A detail in Table 4.** When cities are matched only on population or total employment, the Border coefficient becomes positive and significant (about 0.31 and 0.34), so matched pairs differed in pre-war growth. Matching on 28 sectors brings it back to about 0.08. Similar size did not guarantee similar dynamics, but similar structure did better. [interpretation]
 
 ### 5.3 Matching with DiD, or synthetic control?
 
@@ -617,7 +608,7 @@ You hope for an estimate that is small and clearly insignificant. A significant 
 
 ### 5.6 Which control variables to add
 
-**Do not add anything the treatment can change.** In Redding & Sturm, controlling for post-war wages or house prices would be a mistake. Falling wages and prices are *how* lost market access works, so holding them fixed removes part of the effect. These are **bad controls** ([[PP419_T1_Causal-Inference]]).
+**Do not add anything the treatment can change.** In Redding & Sturm, controlling for post-war wages or house prices would be a mistake. Falling wages and prices are *how* lost market access works, so holding them fixed removes part of the effect. These are **bad controls**.
 
 **Safer:** a characteristic measured *before* treatment, interacted with time dummies. For example, 1939 coal share × year allows coal cities to follow their own path in every period. Without the interaction it does nothing useful, because fixed differences are already gone.
 
@@ -675,7 +666,7 @@ By convention, 0 is the first treated period and −1 the last untreated one. Th
 
 $$Y_{it} = \alpha_i + \delta_t + \sum_{k \neq -1} \gamma_k \, 1[\text{relative time}_{it} = k] + u_{it}$$
 
-(The slides describe this in words; the equation is my notation.)
+(The slides describe this in words; the equation is added here.)
 
 - $\gamma_k$ for $k \geq 0$: the effect $k$ periods after treatment began.
 - $\gamma_k$ for $k \leq -2$: placebo effects, used to assess pre-trends.
@@ -697,7 +688,7 @@ Slide 27 shows an example from Schmidheiny & Siegloch (2023): the effect of long
 
 **The base period deserves an argument.** Using −1 is conventional. If that period was unusual, every coefficient shifts, as in section 4.7.
 
-**Long horizons are fragile.** Late adopters are observed for only a few periods after treatment, so the far-right coefficients rest on early adopters alone. Intervals tend to widen, and the *set of units* behind each point changes along the graph. [last point: my reading]
+**Long horizons are fragile.** Late adopters are observed for only a few periods after treatment, so the far-right coefficients rest on early adopters alone. Intervals tend to widen, and the *set of units* behind each point changes along the graph. [last point: interpretation]
 
 **Treatment can switch off.** If a policy is repealed, you can return the unit to untreated status, or keep it as treated if you think effects linger. That is a judgement about the setting, not a technical rule.
 
@@ -779,7 +770,7 @@ Their effects are clearly heterogeneous: by decade, by distance and by city size
 
 $$\frac{-1.249 - 0.699 - 0.640 - 0.397}{4} = -0.746$$
 
-The headline estimate is exactly the average of the four decade effects. [my calculation] The average hides the dynamics but is not distorted by them.
+The headline estimate is exactly the average of the four decade effects. [calculation] The average hides the dynamics but is not distorted by them.
 
 **So heterogeneity alone is not a reason to abandon OLS.** It tells you to report effects by period or by group, not that the average is wrong.
 
@@ -834,7 +825,7 @@ Sturm calls it a "repair shop" for DiD. He also warns that many DDD papers are w
 1. **The treatment affects only one of the two subgroups.** Otherwise you subtract part of the effect you want.
 2. **The confounder affects both subgroups equally.** Otherwise you subtract the wrong amount.
 
-Put together, this is parallel trends in *gaps*: without treatment, the gap between the two subgroups would have changed by the same amount in treated and control places. [my reading] That can hold even when parallel trends fails for each subgroup separately, and this is the point of doing it.
+Put together, this is parallel trends in *gaps*: without treatment, the gap between the two subgroups would have changed by the same amount in treated and control places. [interpretation] That can hold even when parallel trends fails for each subgroup separately, and this is the point of doing it.
 
 ### 8.3 Example 1: fear of war in Redding & Sturm
 
@@ -910,7 +901,7 @@ $$\begin{aligned} gpop_{itj} = {} & \beta_0 + \beta_1 B_i + \beta_2 D_t + \beta_
 
 ## 9. Inference
 
-Section 3 was about bias in the estimate. This section is about whether you can trust its standard error. More in [[PP419_T6_Non-Standard-Standard-Errors]].
+Section 3 was about bias in the estimate. This section is about whether you can trust its standard error.
 
 ### 9.1 Why ordinary standard errors fail
 
@@ -953,7 +944,7 @@ Having many clusters in total is not enough. You also need enough **treated** cl
 - Clustered standard errors are biased **downward**, often badly.
 - You cannot separate the treatment from anything else that happened to that one unit.
 
-The problem is worst with one treated unit and still matters with a handful. Conley & Taber (2011) is the reference on the reading list. The usual answer is [[PP419_T4_Synthetic-Controls]], which builds a better comparison *and* judges significance by comparing the effect with placebo effects for untreated units.
+The problem is worst with one treated unit and still matters with a handful. Conley & Taber (2011) is the reference on the reading list. The usual answer is synthetic control, which builds a better comparison *and* judges significance by comparing the effect with placebo effects for untreated units.
 
 ### Check yourself: section 9
 
@@ -1027,9 +1018,9 @@ The exam advice and Lecture 10 give the following guidance:
 
 ---
 
-## 11. Worked through in our session
+## 11. Extra worked examples
 
-This section collects the examples we used while working through the topic, with the reasoning each one was for. All settings are invented for practice unless a paper is named. Read it alongside the section given in brackets.
+More examples, with the reasoning each one is for. All settings are invented for practice unless a paper is named. Read it alongside the section given in brackets.
 
 ### 11.1 Naming a threat: the BRT corridors (section 3)
 
@@ -1161,7 +1152,7 @@ A pair term is a *leftover*. If this province is 5 above others and nursing is 3
 | $P \times N$ (true size 6) | 21 |
 | $A \times N$ (true size 5) | 20 |
 
-[my calculation on invented data]
+[calculation on invented data]
 
 ### 11.6 Two links, again: war damage in Redding & Sturm (sections 3.6 and 4.8)
 
@@ -1218,7 +1209,7 @@ War damage clearly affected growth: heavily destroyed cities grew faster in the 
 
 ## 12. Stata
 
-Variable names are placeholders. I have not run this code on the course dataset.
+Variable names are placeholders. This code has not been run on the course dataset.
 
 ```stata
 * Redding & Sturm set-up. year = end of each growth period
@@ -1280,8 +1271,6 @@ did_imputation y unit year first_treated, horizons(0/4) pretrends(3) autosample
 | **Borusyak, Jaravel & Spiess (2024)** | Estimation with staggered timing and heterogeneous effects | OLS can be biased; they propose an alternative | The reference for the new estimators |
 | **Card & Krueger (1994)** [PP455] | Minimum wage. New Jersey against Pennsylvania | No fall in fast-food employment | The classic 2×2 |
 
-*Mastering 'Metrics* ch. 5, Schmidheiny & Siegloch, Borusyak et al., Freyaldenhoven et al. and Athey & Imbens are **not in the project files**, so I have not read them. What is said about them here comes from the slides and lectures or is marked [outside].
-
 ---
 
 ## 14. Definitions
@@ -1309,35 +1298,7 @@ did_imputation y unit year first_treated, horizons(0/4) pretrends(3) autosample
 
 ---
 
-## 15. Where your sources disagree
-
-Trust the paper over the transcribed class notes.
-
-| Source | Says | Check |
-|---|---|---|
-| Exercise 5 notes | Border dummy "t-stat = 0.354" | That is the **p-value**. $t = 0.129/0.139 \approx 0.93$ |
-| Exercise 5 notes | 1980s effect −0.30 | Table 2: **−0.397** |
-| Exercise 5 notes | Robustness check uses 15,000 people in 2002, or a 2010 threshold | Paper: at least **50,000 in 2002** |
-| Exercise 5 notes | Effect of refugees on growth is ambiguous | Table 5: **negative in the 1950s**, weakly positive in the 1970s |
-| Lecture 5 | Border cities ended up "30% smaller" | The figure shows 0.3 *index points*, which is not a percentage. The paper says "around one-third". Compounding −0.746 pp over 38 years gives about 25% [my calculation]. Lead with the annual figure |
-| PP455 note | TWFE is useful when treatment is staggered | Only with constant effects (section 7) |
-
----
-
-## 16. Links
-
-- [[PP419_T1_Causal-Inference]]: TOT, omitted variable bias, bad controls.
-- [[PP419_T2_Experiments]]: what DiD is imitating. A staggered roll-out resembles a phase-in design, but its timing is not random.
-- [[PP419_T4_Synthetic-Controls]]: for one treated unit or weak pre-trends.
-- [[PP419_T5_Regression-Discontinuity]]: continuity at a threshold instead of parallel trends.
-- [[PP419_T6_Non-Standard-Standard-Errors]]: clustering in full.
-- [[PP419_T7_Calibration]]: the second half of Redding & Sturm, and aggregate effects.
-- [[PP419_T3_Exam-Bank]]: past-paper questions on this topic.
-- [[PP455_T4_T5-_DiD]], [[PP455_T3_Panel_FE_Review]]: foundations.
-
----
-
-## 17. Self-test [practice]
+## 15. Self-test [practice]
 
 **1.** A city opens bus rapid transit corridors. The share commuting by car falls from 60% to 48% near the corridors and from 50% to 45% elsewhere. (a) Compute and interpret the DiD. (b) What happens if you add neighbourhood fixed effects in a balanced panel? (c) Which of these threatens the design: a national fuel price rise with equal effects everywhere; corridor areas always having been richer; new parking charges in corridor areas at opening?
 
@@ -1351,7 +1312,7 @@ Trust the paper over the transcribed class notes.
 
 ---
 
-## 18. Self-test answers
+## 16. Self-test answers
 
 > [!success]- **1.**
 > (a) $(48-60)-(45-50) = -7$. BRT cut car commuting by 7 **percentage points** near the corridors, if parallel trends holds.
