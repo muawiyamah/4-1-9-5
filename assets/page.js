@@ -129,3 +129,38 @@
   }
   fit();
 })();
+
+// Back to top
+(() => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'totop'; b.textContent = '↑ Back to Top';
+  b.addEventListener('click', () => scrollTo({ top: 0 }));
+  document.body.append(b);
+  const update = () => b.classList.toggle('show', scrollY > 500);
+  addEventListener('scroll', update, { passive: true }); update();
+})();
+
+// Light particles drifting in the background
+(() => {
+  const c = document.querySelector('.particles'), ctx = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rgb = document.documentElement.dataset.theme === 'light' ? '60,80,110' : '220,232,255';
+  let w, h, dots = [];
+  const make = () => ({ x: Math.random() * w, y: Math.random() * h, r: .6 + Math.random() * 1.2, a: .1 + Math.random() * .25, dx: (Math.random() - .5) * .12, dy: -.03 - Math.random() * .1 });
+  const size = () => {
+    const d = devicePixelRatio || 1;
+    w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    dots = Array.from({ length: Math.min(90, Math.round(w * h / 14000)) }, make);
+    draw();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of dots) { ctx.fillStyle = `rgba(${rgb},${p.a})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+  };
+  const tick = () => {
+    for (const p of dots) { p.x = (p.x + p.dx + w) % w; p.y = (p.y + p.dy + h) % h; }
+    draw(); requestAnimationFrame(tick);
+  };
+  addEventListener('resize', size); size();
+  if (!still) requestAnimationFrame(tick);
+})();

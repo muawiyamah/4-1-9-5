@@ -53,7 +53,8 @@ function page(file, tabTitle, heading, sub, body, scripts = '') {
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
 </head><body>
-<div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="particles" aria-hidden="true"></canvas>
+<a class="seal" href="index.html" aria-label="Home"><img src="assets/seal.svg" alt="Muawiya seal" width="64" height="64"></a>
 <header><h1>${esc(heading)}</h1><p>${esc(sub)}</p></header>
 <main>
 ${DISCLAIMER}
