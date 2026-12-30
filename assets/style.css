@@ -108,3 +108,6 @@ body{position:relative}
 @media (max-width:40rem){.seal img{width:44px;height:44px}header{padding-top:4.5rem}}
 @media print{.particles,.totop,.launch,#progress{display:none}body{padding:0!important}nav{display:none!important}.body[hidden]{display:block!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tabs{display:flex;gap:1.5rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem}
+.tabs a{padding:.5rem 0;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--fg);font-weight:700;border-color:var(--head)}

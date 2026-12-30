@@ -66,7 +66,7 @@ ${scripts}<script src="assets/page.js"></script>
 }
 
 const cards = TOPICS.map((t, i) => `<a class="card${READY[i + 1] ? '' : ' soon'}" href="topic-${i + 1}.html"><span>Topic ${i + 1}</span><strong>${esc(t)}</strong><small>${READY[i + 1] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
-page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="cards">\n${cards}\n</div>`);
+page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 TOPICS.forEach((t, i) => {
   const n = i + 1, heading = `Topic ${n}: ${t}`;
@@ -77,3 +77,21 @@ TOPICS.forEach((t, i) => {
     page(`topic-${n}.html`, `${heading} · PP419`, heading, 'PP419', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
   }
 });
+
+// Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out
+const tabs = on => `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="index.html">Topics</a><a${on === 1 ? ' class="on"' : ''} href="exam-strategy.html">Exam strategy</a></div>`;
+let plan = fs.readFileSync(path.join(root, 'PP419_Exam_Strategy.md'), 'utf8').replace(/\r\n/g, '\n')
+  .replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, '');
+const swap = (from, to) => { if (!plan.includes(from)) throw new Error('Strategy text changed: ' + from); plan = plan.replace(from, to); };
+const cut = (from, to) => { const a = plan.indexOf(from), b = plan.indexOf(to); if (a < 0 || b < a) throw new Error('Strategy section changed: ' + from); plan = plan.slice(0, a) + plan.slice(b); };
+swap('ahead of the official timetable. **Confirm it.**', 'ahead of the official timetable. Check the timetable.');
+cut('**Workflow by depth**', '**T6 must-knows:**');
+plan = plan.replace(/^- \[ \] /gm, '- ');
+swap('- **T7** top-up if the check below exposes gaps', '- **T7** top-up if the practice question below exposes gaps');
+swap('- Questions ready for 5 January', '- Have questions ready for 5 January');
+swap('## Open item: T7 check', '## T7 practice question');
+swap('not from a past paper. Not yet answered.', 'not from a past paper.');
+plan = plan.replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');
+const planHtml = md.render(plan).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
+  .split('<h2>').map((part, i) => i ? `<h2 id="s${i}">${part}` : part).join('');
+page('exam-strategy.html', 'Exam strategy · PP419', 'Exam strategy', 'PP419', tabs(1) + planHtml);
