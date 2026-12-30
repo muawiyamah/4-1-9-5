@@ -5,3 +5,5 @@
 [Topic 2: Randomised Experiments](PP419_T2_Experiments.md)
 
 [Topic 4: Synthetic Controls](PP419_T4_Synthetic-Controls.md)
+
+[Topic 1: Causal Inference](PP419_T1_Causal-Inference.md)

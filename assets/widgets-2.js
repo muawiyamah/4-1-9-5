@@ -76,7 +76,7 @@
 
   // a fixed seed per draw, so a picture only changes when asked
   const random = seed => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  widget('2.3', 'Play: balance "in expectation"', 'Each draw assigns pupils by lottery. 47.5% of all pupils are eligible for free lunch. Watch the gap between the groups as the sample grows.', {
+  widget('2.4', 'Play: balance "in expectation"', 'Each draw assigns pupils by lottery. 47.5% of all pupils are eligible for free lunch. Watch the gap between the groups as the sample grows.', {
     height: 120, controls: [{ id: 'n', label: 'Pupils', min: 20, max: 5000, step: 20, value: 100 }], buttons: [['Draw again', st => { st.draw = (st.draw || 0) + 1; }]],
   }, (v, s, say, st) => {
     const r = random(419 + (st.draw || 0) * 7919); for (let i = 0; i < 10; i++) r();
@@ -87,7 +87,7 @@
   });
 
   const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), p = 1 - 0.3989423 * Math.exp(-z * z / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z >= 0 ? p : 1 - p; };
-  widget('7.4', 'Play: the two curves and power', 'Grey curve: no effect. Blue curve: the true effect. Shaded blue is power. Starts at the Ex03 example.', {
+  widget('7.3', 'Play: the two curves and power', 'Grey curve: no effect. Blue curve: the true effect. Shaded blue is power. Starts at the Ex03 example.', {
     height: 190,
     controls: [{ id: 'b', label: 'True effect', min: 0, max: 1.5, step: 0.05, value: 0.5 }, { id: 'n', label: 'Sample size (N)', min: 20, max: 2000, step: 2, value: 502 }, { id: 'v', label: 'Error variance (σ²)', min: 0.5, max: 10, step: 0.5, value: 4 },
       { id: 'p', label: 'Share treated (%)', min: 5, max: 95, step: 5, value: 50 }, { id: 'a', label: 'Use 1% significance (not 5%)', check: true }],
@@ -102,14 +102,14 @@
     say([['Standard error', fix(se, 3)], ['Power', Math.round(power * 100) + '%', true], ['Minimum detectable effect (80% power)', fix((0.84 + crit) * se, 3)], ['N for 80% power at this effect', v.b ? String(2 * Math.ceil((0.84 + crit) ** 2 * v.v / (P * (1 - P) * v.b * v.b) / 2)) : 'none: no effect to find']]);
   });
 
-  widget('7.8', 'Play: what share should be treated?', 'Fixed budget. The rule: P / (1 − P) = √(control cost / treated cost).', {
+  widget('8.3', 'Play: what share should be treated?', 'Fixed budget. The rule: P / (1 − P) = √(control cost / treated cost).', {
     height: 0, controls: [{ id: 'c', label: 'Cost per control (£)', min: 1, max: 100, value: 10 }, { id: 't', label: 'Cost per treated person (£)', min: 1, max: 100, value: 40 }, { id: 'm', label: 'Budget (£)', min: 1000, max: 50000, step: 1000, value: 12000 }],
   }, (v, s, say) => {
     const x = Math.sqrt(v.c / v.t), P = x / (1 + x), N = q => v.m / (q * v.t + (1 - q) * v.c), var_ = q => 1 / (q * (1 - q) * N(q));
     say([['Best share treated', fix(P * 100, 1) + '%', true], ['Sample at that share', String(Math.floor(N(P)))], ['Sample with a 50/50 split', String(Math.floor(N(0.5)))], ['Standard error lower than 50/50 by', fix(100 * (1 - Math.sqrt(var_(P) / var_(0.5))), 1) + '%']]);
   });
 
-  widget('7.9', 'Play: randomising whole schools', 'Pupils in a school share a common shock. See what that does to the information in your sample.', {
+  widget('8.4', 'Play: randomising whole schools', 'Pupils in a school share a common shock. See what that does to the information in your sample.', {
     height: 100, controls: [{ id: 'j', label: 'Schools (J)', min: 4, max: 200, step: 2, value: 40 }, { id: 'n', label: 'Pupils per school (n)', min: 1, max: 200, value: 50 }, { id: 'r', label: 'Intracluster correlation (ρ)', min: 0, max: 0.6, step: 0.01, value: 0.06 }],
   }, (v, s, say) => {
     const vif = 1 + (v.n - 1) * v.r, N = v.j * v.n;
@@ -117,7 +117,7 @@
     say([['Design effect on the standard error (D)', fix(Math.sqrt(vif))], ['Sample needed, relative to pupil-level', fix(vif) + ' times', true], ['Schools', v.j < 50 ? 'under 50: clustered standard errors are unreliable' : '50 or more']]);
   });
 
-  widget('8.4', 'Play: ITT, IV and exclusion', 'Set take-up and the effect on compliers. Then let the offer itself affect never-takers and see IV drift from the truth.', {
+  widget('10.8', 'Play: ITT, IV and exclusion', 'Set take-up and the effect on compliers. Then let the offer itself affect never-takers and see IV drift from the truth.', {
     height: 85, controls: [{ id: 't', label: 'Take-up in treatment (%)', min: 0, max: 100, value: 50 }, { id: 'c', label: 'Take-up in control (%)', min: 0, max: 100, value: 0 }, { id: 'l', label: 'True effect on compliers (LATE)', min: 0, max: 30, value: 20 }, { id: 'd', label: 'Direct effect of the offer on never-takers', min: 0, max: 10, step: 0.5, value: 0 }],
   }, (v, s, say) => {
     const at = Math.min(v.c, v.t), co = v.t - at, nt = 100 - v.t, itt = (co * v.l + nt * v.d) / 100, iv = co ? itt / (co / 100) : null;
@@ -126,7 +126,7 @@
     say([['ITT', fix(itt)], ['IV estimate (ITT ÷ take-up gap)', iv === null ? 'none: no first stage' : fix(iv), true], ['IV bias', iv === null ? '—' : fix(iv - v.l)], ['IV estimates', v.c === 0 ? 'the TOT (= LATE)' : 'the LATE, not the TOT']]);
   });
 
-  widget('9.2', 'Play: attrition from a useless treatment', 'The treatment does nothing. The lowest scorers leave. Scores are normally distributed.', {
+  widget('11.2', 'Play: attrition from a useless treatment', 'The treatment does nothing. The lowest scorers leave. Scores are normally distributed.', {
     height: 0, controls: [{ id: 't', label: 'Lowest scorers leaving treatment (%)', min: 0, max: 40, value: 10 }, { id: 'c', label: 'Lowest scorers leaving control (%)', min: 0, max: 40, value: 0 }],
   }, (v, s, say) => {
     const mean = f => { if (!f) return 0; let lo = -6, hi = 6; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; Phi(m) < f ? lo = m : hi = m; } return 0.3989423 * Math.exp(-lo * lo / 2) / (1 - f); };
@@ -134,14 +134,14 @@
     say([['Estimated effect (standard deviations)', fix(gap), true], ['True effect', '0'], ['For scale: STAR’s effect', '0.19']]);
   });
 
-  widget('10.3', 'Play: spillovers', 'Spillovers to controls damage the experiment. Effects on non-takers inside the treatment group damage only IV.', {
+  widget('12.3', 'Play: spillovers', 'Spillovers to controls damage the experiment. Effects on non-takers inside the treatment group damage only IV.', {
     height: 0, controls: [{ id: 'e', label: 'True effect on takers', min: 0, max: 20, value: 10 }, { id: 'q', label: 'Take-up in treatment (%)', min: 10, max: 100, step: 5, value: 50 }, { id: 'c', label: 'Spillover to controls', min: -5, max: 5, step: 0.5, value: 0 }, { id: 'n', label: 'Spillover to non-takers in treatment', min: -5, max: 5, step: 0.5, value: 0 }],
   }, (v, s, say) => {
     const q = v.q / 100, clean = q * v.e + (1 - q) * v.n, itt = clean - v.c, iv = itt / q;
     say([['ITT you estimate', fix(itt), true], ['True effect of the offer', fix(clean)], ['IV you estimate', fix(iv), true], ['True effect on takers', fix(v.e)], ['Damaged', v.c ? 'the experiment: ITT and IV' : v.n ? 'IV only' : 'nothing']]);
   });
 
-  widget('13.', 'Play: randomisation inference', 'Ten villages with made-up outcomes, five treated. Every possible lottery gives a placebo effect. Where does the real one fall?', {
+  widget('14.9', 'Play: randomisation inference', 'Ten villages with made-up outcomes, five treated. Every possible lottery gives a placebo effect. Where does the real one fall?', {
     height: 170, controls: [{ id: 'e', label: 'Effect added to the five treated villages', min: 0, max: 15, value: 6 }],
   }, (v, s, say) => {
     const base = [52, 47, 60, 55, 43, 58, 50, 45, 62, 48], treated = [0, 2, 4, 6, 8], y = base.map((x, i) => x + (treated.includes(i) ? v.e : 0)), total = y.reduce((a, b) => a + b), all = [];
