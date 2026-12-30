@@ -1711,22 +1711,17 @@ Cover the notes and answer aloud. The answers are in the section named.
 
 ## 21. Self-test *(practice, not past-paper questions)*
 
-1. A job-training offer raises employment by 3 percentage points. Take-up is 40% in treatment and 10% in control. What are the ITT and the IV estimate, and whose effect is the IV estimate?
-2. You planned for $N=800$ with full compliance. You now expect 50% take-up and none in control. What $N$ keeps the same MDE for the effect of treatment?
-3. A text-message campaign reminds parents about vaccinations, and treated parents tell neighbours who are controls. Which way are the ITT and IV biased, and how would you redesign the trial?
-4. A phase-in trial of rural electricity connects wave 2 after four months. Give two distinct reasons it might find no effect even if electricity works.
-5. "Our trial had 30 schools, balanced baselines and an insignificant result, so the programme doesn't work." Give your three strongest objections.
+> [!question]- 1. A job-training offer raises employment by 3 percentage points. Take-up is 40% in treatment and 10% in control. What are the ITT and the IV estimate, and whose effect is the IV estimate?
+> ITT = 3 points, the effect of the offer. IV = 3 / (0.40 − 0.10) = 10 points, the effect on **compliers**: people who train only because they were offered it. It is not the TOT, because 10% of controls train anyway. It requires that the offer doesn't change outcomes for people who don't attend.
 
----
+> [!question]- 2. You planned for $N=800$ with full compliance. You now expect 50% take-up and none in control. What $N$ keeps the same MDE for the effect of treatment?
+> 3,200. Halving take-up doubles the MDE, and undoing a doubling takes four times the sample. In general, multiply $N$ by $1/(c-s)^2$.
 
-## 22. Self-test answers
+> [!question]- 3. A text-message campaign reminds parents about vaccinations, and treated parents tell neighbours who are controls. Which way are the ITT and IV biased, and how would you redesign the trial?
+> Helpful spillovers raise the control mean, so the ITT is understated, and IV with it. Randomise by neighbourhood or village and cluster there, accepting lower power. To measure the spillover, vary the share of parents treated across neighbourhoods.
 
-**1.** ITT = 3 points, the effect of the offer. IV = 3 / (0.40 − 0.10) = 10 points, the effect on **compliers**: people who train only because they were offered it. It is not the TOT, because 10% of controls train anyway. It requires that the offer doesn't change outcomes for people who don't attend.
+> [!question]- 4. A phase-in trial of rural electricity connects wave 2 after four months. Give two distinct reasons it might find no effect even if electricity works.
+> Too little time: benefits need appliances, businesses or study hours to build up, and the control group disappears after four months. Anticipation: wave-2 households buy appliances or start small businesses early because they know a connection is coming, so the controls look better than they would have and the effect is understated.
 
-**2.** 3,200. Halving take-up doubles the MDE, and undoing a doubling takes four times the sample. In general, multiply $N$ by $1/(c-s)^2$.
-
-**3.** Helpful spillovers raise the control mean, so the ITT is understated, and IV with it. Randomise by neighbourhood or village and cluster there, accepting lower power. To measure the spillover, vary the share of parents treated across neighbourhoods.
-
-**4.** Too little time: benefits need appliances, businesses or study hours to build up, and the control group disappears after four months. Anticipation: wave-2 households buy appliances or start small businesses early because they know a connection is coming, so the controls look better than they would have and the effect is understated.
-
-**5.** Power: 30 clusters is few, so ask for the MDE. Take-up: a small ITT can hide a large effect on a few takers. Contamination or attrition: spillovers or differential dropout can shrink the gap, and balanced baselines rule out neither.
+> [!question]- 5. "Our trial had 30 schools, balanced baselines and an insignificant result, so the programme doesn't work." Give your three strongest objections.
+> Power: 30 clusters is few, so ask for the MDE. Take-up: a small ITT can hide a large effect on a few takers. Contamination or attrition: spillovers or differential dropout can shrink the gap, and balanced baselines rule out neither.
