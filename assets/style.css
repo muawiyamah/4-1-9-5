@@ -111,3 +111,11 @@ body{position:relative}
 .tabs{display:flex;gap:1.5rem;border-bottom:1px solid var(--line);margin:0 0 1.5rem}
 .tabs a{padding:.5rem 0;text-decoration:none;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a.on{color:var(--fg);font-weight:700;border-color:var(--head)}
+.widget .loss{fill:var(--est);opacity:.45}.widget .grey,.widget .fill-grey{fill:var(--mut);opacity:.45}
+.widget .fill-trt{fill:var(--trt)}.widget .fill-est{fill:var(--est)}
+.widget .est{stroke:var(--est)}.widget .mark{stroke:var(--fg)}.widget .axis{stroke:var(--line);stroke-width:1}.widget .dash{stroke-dasharray:5 4}
+.widget .pt{fill:var(--fg)}
+.widget line.fill-trt,.widget line.grey{stroke:none}
+.widget .buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;font-size:.82rem}
+.controls input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
+.widget .fade{opacity:.35}

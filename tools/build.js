@@ -7,14 +7,6 @@ const katex = require('@vscode/markdown-it-katex');
 const md = require('markdown-it')({ html: false, linkify: false }).use(katex.default || katex);
 const esc = md.utils.escapeHtml;
 
-let src = fs.readFileSync(path.join(root, 'PP419_T3_Difference-in-Differences.md'), 'utf8').replace(/\r\n/g, '\n');
-src = src.replace(/^---\n[\s\S]*?\n---\n/, '');
-// Obsidian image embeds and links to notes that are not published here
-src = src.replace(/!\[\[([^\]]+)\]\]/g, (_, f) => `\n![Difference-in-differences diagram](<${encodeURI(f)}>)\n`);
-src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
-
-src = src.replace(/^(> (?!\[!).*)(?=\n> )/gm, '$1  ');
-
 // Obsidian callouts ("> [!question]- title") become collapsible boxes
 function render(text) {
   const lines = text.split('\n'); let out = '', buf = [];
@@ -29,19 +21,21 @@ function render(text) {
   }
   flush(); return out;
 }
-let html = render(src);
-html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, '<pre class="mermaid">$1</pre>');
-html = html.replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
-const toc = [];
-html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t) => {
-  const id = 's' + (toc.length + 1); toc.push(`<li><a href="#${id}">${t}</a></li>`);
-  return `<h2 id="${id}">${t}</h2>`;
-});
-html = html.replace(/<h1>[\s\S]*?<\/h1>/, '');
+function note(file) {
+  let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
+  // Obsidian image embeds and links to notes that are not published here
+  src = src.replace(/!\[\[([^\]]+)\]\]/g, (_, f) => `\n![Difference-in-differences diagram](<${encodeURI(f)}>)\n`);
+  src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
+  src = src.replace(/^(> (?!\[!).*)(?=\n> )/gm, '$1  ');
+  let n = 0;
+  return render(src).replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, '<pre class="mermaid">$1</pre>')
+    .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
+    .replace(/<h2>/g, () => `<h2 id="s${++n}">`).replace(/<h1>[\s\S]*?<\/h1>/, '');
+}
 
 const TOPICS = ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls',
   'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration'];
-const READY = { 3: true };
+const READY = { 2: true, 3: true };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {
@@ -71,8 +65,10 @@ page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="tab
 TOPICS.forEach((t, i) => {
   const n = i + 1, heading = `Topic ${n}: ${t}`;
   if (n === 3) {
-    page('topic-3.html', `${heading} · PP419`, heading, 'PP419', html,
+    page('topic-3.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T3_Difference-in-Differences.md'),
       '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets.js"></script>\n');
+  } else if (n === 2) {
+    page('topic-2.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T2_Experiments.md'), '<script src="assets/widgets-2.js"></script>\n');
   } else {
     page(`topic-${n}.html`, `${heading} · PP419`, heading, 'PP419', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
   }
