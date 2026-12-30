@@ -11,7 +11,7 @@
   for (const tag of ['H3', 'H2']) {
     main.querySelectorAll(tag).forEach(h => {
       const body = el('div', { class: 'body' });
-      while (h.nextSibling && !(h.nextSibling.tagName === 'H2' || h.nextSibling.tagName === tag)) body.append(h.nextSibling);
+      while (h.nextSibling && !(h.nextSibling.tagName === 'H1' || h.nextSibling.tagName === 'H2' || h.nextSibling.tagName === tag)) body.append(h.nextSibling);
       h.after(body); h.foldBody = body; folds.push(h);
       h.classList.add('fold'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'true');
       h.addEventListener('click', () => setFold(h, body.hidden));

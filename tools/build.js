@@ -27,6 +27,7 @@ function note(file) {
   src = src.replace(/!\[\[([^\]]+)\]\]/g, (_, f) => `\n![Difference-in-differences diagram](<${encodeURI(f)}>)\n`);
   src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
   src = src.replace(/^(> (?!\[!).*)(?=\n> )/gm, '$1  ');
+  src = src.replace(/^> \[!\w+\] (.*)$/gm, '> **$1**\n>');
   let n = 0;
   return render(src).replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, '<pre class="mermaid">$1</pre>')
     .replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>')
@@ -35,7 +36,7 @@ function note(file) {
 
 const TOPICS = ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls',
   'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration'];
-const READY = { 2: true, 3: true };
+const READY = { 2: true, 3: true, 4: true };
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {
@@ -67,6 +68,9 @@ TOPICS.forEach((t, i) => {
   if (n === 3) {
     page('topic-3.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T3_Difference-in-Differences.md'),
       '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets.js"></script>\n');
+  } else if (n === 4) {
+    page('topic-4.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T4_Synthetic-Controls.md'),
+      '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets-4.js"></script>\n');
   } else if (n === 2) {
     page('topic-2.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T2_Experiments.md'), '<script src="assets/widgets-2.js"></script>\n');
   } else {
