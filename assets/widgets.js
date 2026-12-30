@@ -70,7 +70,7 @@
   });
 
   // 2. Breaking parallel trends
-  widget('3.1', 'Play: break parallel trends', 'Made-up data. The true effect is fixed at +3. Add a problem and see whether the years before treatment warn you.', [
+  widget('5.1', 'Play: break parallel trends', 'Made-up data. The true effect is fixed at +3. Add a problem and see whether the years before treatment warn you.', [
     { id: 'drift', label: 'Treated group drifts each year by', min: -2, max: 2, step: .5, value: 0 },
     { id: 'shock', label: 'New shock to the treated group after treatment', min: -5, max: 5, value: 0 },
   ], (v, s, say) => {
@@ -92,7 +92,7 @@
   }
 
   // 3. Base period
-  widget('4.7', 'Play: change the base period', 'Treated minus control gaps from the small example above. The data stay fixed unless you move a slider.', [
+  widget('5.4', 'Play: change the base period', 'Treated minus control gaps from the small example above. The data stay fixed unless you move a slider.', [
     { id: 'last', label: 'Use only the last pre-period as the base', options: true },
     { id: 'p3', label: 'Gap in the last pre-period', min: -1, max: 1, step: .1, value: .6 },
   ], (v, s, say) => {
@@ -103,7 +103,7 @@
   });
 
   // 4. Spillovers
-  widget('5.4', 'Play: the tram street', 'g is the change both streets would have had anyway, a the tram’s effect on its own street, s its effect on the neighbour. DiD = a − s.', [
+  widget('9.2', 'Play: the tram street', 'g is the change both streets would have had anyway, a the tram’s effect on its own street, s its effect on the neighbour. DiD = a − s.', [
     { id: 'g', label: 'Change both would have had (g)', min: -5, max: 5, value: 2 },
     { id: 'a', label: 'Effect on the tram street (a)', min: -5, max: 10, value: 6 },
     { id: 's', label: 'Spillover to the neighbour (s)', min: -5, max: 5, value: -3 },
@@ -121,7 +121,7 @@
   });
 
   // 5. Staggered adoption
-  widget('7.3', 'Play: make OLS get the sign wrong', 'The two-state example above. Change the effect in the first and second treated year.', [
+  widget('11.7', 'Play: make OLS get the sign wrong', 'The two-state example above. Change the effect in the first and second treated year.', [
     { id: 'e1', label: 'Effect in first treated year', min: 0, max: 6, value: 1 },
     { id: 'e2', label: 'Effect in second treated year', min: 0, max: 10, value: 4 },
   ], (v, s, say) => {
@@ -136,7 +136,7 @@
   });
 
   // 6. Triple differences
-  widget('8.4', 'Play: nursing fees and DDD', 'Uses the numbers from section 11.5 (change in enrolment). Move students from other degrees into nursing and see the assumption fail.', [
+  widget('8.4', 'Play: nursing fees and DDD', 'Uses the numbers from section 8.3 (change in enrolment). Move students from other degrees into nursing and see the assumption fail.', [
     { id: 'fee', label: 'True effect of the fee cut', min: 0, max: 25, value: 15 },
     { id: 'campus', label: 'Effect of the new campuses', min: 0, max: 20, value: 10 },
     { id: 'sw', label: 'Non-nursing students lost to nursing', min: 0, max: 10, value: 0 },
