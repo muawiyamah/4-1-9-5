@@ -21,8 +21,9 @@ function render(text) {
   }
   flush(); return out;
 }
-function note(file) {
+function note(file, tidy) {
   let src = fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
+  if (tidy) src = tidy(src);
   // Obsidian image embeds and links to notes that are not published here
   src = src.replace(/!\[\[([^\]]+)\]\]/g, (_, f) => `\n![Difference-in-differences diagram](<${encodeURI(f)}>)\n`);
   src = src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => `*${a || t}*`);
@@ -37,6 +38,19 @@ function note(file) {
 const TOPICS = ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls',
   'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration'];
 const READY = { 1: true, 2: true, 3: true, 4: true };
+const CONDENSED = { 1: 'Causal-Inference', 2: 'Experiments', 3: 'Difference-in-Differences', 4: 'Synthetic-Controls', 5: 'Regression-Discontinuity' };
+const topicFile = n => CONDENSED[n] ? `topic-${n}-condensed.html` : `topic-${n}.html`;
+const versions = (n, on) => CONDENSED[n] ? `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="topic-${n}-condensed.html">Condensed</a><a${on === 1 ? ' class="on"' : ''} href="topic-${n}.html">Full notes</a></div>\n` : '';
+
+// Condensed notes: drop vault-only lines and point links between topics at their pages
+function tidyCondensed(src) {
+  return src.replace(/^(> |- )?\*\*(Full note|Related notes):\*\*.*\n/gm, '')
+    .replace(/^> \*\*Notation/gm, '>\n> **Notation')
+    .replace(/\[\[PP419_T(\d)_[^\]]*\]\]/g, (_, n) => `[Topic ${n}](${topicFile(Number(n))})`)
+    // maths touching a letter or digit is not picked up by the maths plugin
+    .replace(/\$\\to\$/g, '→').replace(/\$\\ge\$/g, '≥').replace(/\$k\$s/g, '*k*s')
+    .replace(/`\[outside\]( erratum)?`/g, (_, e) => `(outside source${e ? ', erratum' : ''})`);
+}
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
 function page(file, tabTitle, heading, sub, body, scripts = '') {
@@ -60,24 +74,30 @@ ${scripts}<script src="assets/page.js"></script>
 `);
 }
 
-const cards = TOPICS.map((t, i) => `<a class="card${READY[i + 1] ? '' : ' soon'}" href="topic-${i + 1}.html"><span>Topic ${i + 1}</span><strong>${esc(t)}</strong><small>${READY[i + 1] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
+const cards = TOPICS.map((t, i) => `<a class="card${READY[i + 1] || CONDENSED[i + 1] ? '' : ' soon'}" href="${topicFile(i + 1)}"><span>Topic ${i + 1}</span><strong>${esc(t)}</strong><small>${READY[i + 1] ? 'Read the notes →' : CONDENSED[i + 1] ? 'Read the condensed note →' : 'Coming soon'}</small></a>`).join('\n');
 page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 TOPICS.forEach((t, i) => {
   const n = i + 1, heading = `Topic ${n}: ${t}`;
   if (n === 3) {
-    page('topic-3.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T3_Difference-in-Differences.md'),
+    page('topic-3.html', `${heading} · PP419`, heading, 'PP419', versions(3, 1) + note('PP419_T3_Difference-in-Differences.md'),
       '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets.js"></script>\n');
   } else if (n === 4) {
-    page('topic-4.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T4_Synthetic-Controls.md'),
+    page('topic-4.html', `${heading} · PP419`, heading, 'PP419', versions(4, 1) + note('PP419_T4_Synthetic-Controls.md'),
       '<script src="assets/mermaid.min.js"></script>\n<script>mermaid.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme===\'light\'?\'neutral\':\'dark\'});</script>\n<script src="assets/widgets-4.js"></script>\n');
   } else if (n === 1) {
-    page('topic-1.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T1_Causal-Inference.md'), '<script src="assets/widgets-1.js"></script>\n');
+    page('topic-1.html', `${heading} · PP419`, heading, 'PP419', versions(1, 1) + note('PP419_T1_Causal-Inference.md'), '<script src="assets/widgets-1.js"></script>\n');
   } else if (n === 2) {
-    page('topic-2.html', `${heading} · PP419`, heading, 'PP419', note('PP419_T2_Experiments.md'), '<script src="assets/widgets-2.js"></script>\n');
+    page('topic-2.html', `${heading} · PP419`, heading, 'PP419', versions(2, 1) + note('PP419_T2_Experiments.md'), '<script src="assets/widgets-2.js"></script>\n');
   } else {
-    page(`topic-${n}.html`, `${heading} · PP419`, heading, 'PP419', '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
+    page(`topic-${n}.html`, `${heading} · PP419`, heading, 'PP419', versions(n, 1) + '<p class="empty">These notes are not up yet.</p>\n<p><a href="index.html">← All topics</a></p>');
   }
+});
+
+Object.entries(CONDENSED).forEach(([n, slug]) => {
+  const heading = `Topic ${n}: ${TOPICS[n - 1]}`;
+  page(`topic-${n}-condensed.html`, `${heading} (condensed) · PP419`, heading, 'PP419',
+    versions(Number(n), 0) + `<div class="condensed">${note(`PP419_T${n}_${slug}_Condensed.md`, tidyCondensed)}</div>`);
 });
 
 // Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out

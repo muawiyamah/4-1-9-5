@@ -119,3 +119,7 @@ body{position:relative}
 .widget .buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;font-size:.82rem}
 .controls input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
 .widget .fade{opacity:.35}
+/* condensed notes */
+.condensed blockquote p{margin:.6rem 0}
+.condensed td,.condensed th{min-width:8rem}
+.condensed td:first-child,.condensed th:first-child{min-width:7rem}

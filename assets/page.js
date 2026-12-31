@@ -124,7 +124,7 @@
     // Home and placeholder pages: the menu lists the topics
     const list = el('ul', { class: 'outline' });
     ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls', 'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration']
-      .forEach((t, i) => list.append(el('li', {}, el('a', { href: `topic-${i + 1}.html` }, `${i + 1}. ${t}`))));
+      .forEach((t, i) => list.append(el('li', {}, el('a', { href: i < 5 ? `topic-${i + 1}-condensed.html` : `topic-${i + 1}.html` }, `${i + 1}. ${t}`))));
     list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
     tools.append(themeButton);
     menu.append(list, tools);
