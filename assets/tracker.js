@@ -18,7 +18,7 @@ const COURSES = {
     ["Past papers", [U("419-P26","Jan 2026"),U("419-P25","Jan 2025"),U("419-P24","Jan 2024"),U("419-P23","Jan 2023"),U("419-P22","Jan 2022"),U("419-P21","Jan 2021"),U("419-P20","Jan 2020"),U("419-P19","Jan 2019"),U("419-P18","Jan 2018"),U("419-P17","Lent 2017")]]
   ],
   "410": [
-    ["Weeks", [U("410-W2","W2 Externalities & public goods"),U("410-W3","W3 Unemployment insurance"),U("410-W4","W4 Health insurance"),U("410-W5","W5 Social security & pensions"),U("410-W6","W6 Education"),U("410-W7","W7 Labour supply","tax"),U("410-W8","W8 Taxable income","tax"),U("410-W9","W9 Optimal tax","tax")]],
+    ["Weeks", [U("410-W2","W2 Externalities & public goods"),U("410-W3","W3 Unemployment insurance"),U("410-W4","W4 Health insurance"),U("410-W5","W5 Social security & pensions"),U("410-W6","W6 Education"),U("410-W7","W7 Labour supply"),U("410-W8","W8 Taxable income","tax"),U("410-W9","W9 Optimal tax","tax")]],
     ["If time", [U("410-W1","W1 Intro","foundation"),U("410-W10","W10 Transfers","skim")]],
     ["Past papers", [U("410-P26","Jan 2026"),U("410-P25","Jan 2025"),U("410-P24","Spring 2024"),U("410-P23","Summer 2023")]]
   ]
@@ -38,7 +38,7 @@ const PLAN = {
   "2027-01-05": {am:[T("448","Gaps",[])], pm:[T("448","Finish and print sheet",["SHEET"])]},
   "2027-01-06": {am:[T("448","Read sheet",["SHEET"],"r")], pm:[X("448","448 exam, 2:30pm")], ev:[T("410","W2–3",["W2","W3"])]},
   "2027-01-07": {am:[T("419","Full paper",[])], pm:[T("410","W4 + practice",["W4"])], ev:[T("419","Weak spots",[])]},
-  "2027-01-08": {am:[T("419","Light review",[])], pm:[X("419","419 exam, 2:30pm")], ev:[T("410","Tax skim",["W7","W8","W9"],"r")]},
+  "2027-01-08": {am:[T("419","Light review",[])], pm:[X("419","419 exam, 2:30pm")], ev:[T("410","Tax skim",["W8","W9"],"r")]},
   "2027-01-09": {am:[X("410","410 exam, 10am")]}
 };
 
@@ -52,6 +52,7 @@ function seed(){
   return {tasks, units:{}, tab:"list"};
 }
 let state = load();
+for (const t of state.tasks) if (t.t === "Tax skim") t.u = t.u.filter(id => id !== "410-W7");
 function load(){
   try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.tasks && v.units) return v; } catch(e){}
   return seed();
