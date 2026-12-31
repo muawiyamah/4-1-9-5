@@ -38,9 +38,9 @@ function note(file, tidy) {
 const TOPICS = ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls',
   'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration'];
 const READY = { 1: true, 2: true, 3: true, 4: true };
-const CONDENSED = { 1: 'Causal-Inference', 2: 'Experiments', 3: 'Difference-in-Differences', 4: 'Synthetic-Controls', 5: 'Regression-Discontinuity' };
+const CONDENSED = { 1: 'Causal-Inference', 2: 'Experiments', 3: 'Difference-in-Differences', 4: 'Synthetic-Controls', 5: 'Regression-Discontinuity', 6: 'Non-Standard-Standard-Errors', 7: 'Calibration' };
 const topicFile = n => CONDENSED[n] ? `topic-${n}-condensed.html` : `topic-${n}.html`;
-const versions = (n, on) => CONDENSED[n] ? `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="topic-${n}-condensed.html">Condensed</a><a${on === 1 ? ' class="on"' : ''} href="topic-${n}.html">Full notes</a></div>\n` : '';
+const versions = (n, on) => CONDENSED[n] ? `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="topic-${n}-condensed.html">Condensed</a><a${on === 2 ? ' class="on"' : ''} href="topic-${n}-cards.html">Review cards</a><a${on === 1 ? ' class="on"' : ''} href="topic-${n}.html">Full notes</a></div>\n` : '';
 
 // Condensed notes: drop vault-only lines and point links between topics at their pages
 function tidyCondensed(src) {
@@ -49,7 +49,8 @@ function tidyCondensed(src) {
     .replace(/\[\[PP419_T(\d)_[^\]]*\]\]/g, (_, n) => `[Topic ${n}](${topicFile(Number(n))})`)
     // maths touching a letter or digit is not picked up by the maths plugin
     .replace(/\$\\to\$/g, '→').replace(/\$\\ge\$/g, '≥').replace(/\$k\$s/g, '*k*s')
-    .replace(/`\[outside\]( erratum)?`/g, (_, e) => `(outside source${e ? ', erratum' : ''})`);
+    .replace(/`\[outside( formula)?\]( erratum)?`/g, (_, f, e) => `(outside source${e ? ', erratum' : ''})`)
+    .replace(/`\[sim\]`/g, '(simulation)');
 }
 const DISCLAIMER = '<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>';
 
@@ -98,6 +99,17 @@ Object.entries(CONDENSED).forEach(([n, slug]) => {
   const heading = `Topic ${n}: ${TOPICS[n - 1]}`;
   page(`topic-${n}-condensed.html`, `${heading} (condensed) · PP419`, heading, 'PP419',
     versions(Number(n), 0) + `<div class="condensed">${note(`PP419_T${n}_${slug}_Condensed.md`, tidyCondensed)}</div>`);
+});
+
+// Review cards: front and rear for each topic, from one Markdown file
+const cardText = fs.readFileSync(path.join(root, 'PP419_Review_Cards.md'), 'utf8').replace(/\r\n/g, '\n');
+cardText.split(/^## Topic /m).slice(1).forEach(section => {
+  const n = Number(section.match(/^\d+/)[0]);
+  const flash = [...section.matchAll(/^Q: (.*)\nA: (.*)$/gm)].map(([, q, a]) =>
+    `<button type="button" class="flash"><span class="front"><small>Front</small><br>${md.renderInline(q)}</span><span class="back" hidden><small>Rear</small><br>${md.renderInline(a)}</span></button>`).join('\n');
+  const heading = `Topic ${n}: ${TOPICS[n - 1]}`;
+  page(`topic-${n}-cards.html`, `${heading} (review cards) · PP419`, heading, 'PP419',
+    versions(n, 2) + `<div class="deck" data-topic="${n}">\n${flash}\n</div>`, '<script src="assets/cards.js"></script>\n');
 });
 
 // Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out

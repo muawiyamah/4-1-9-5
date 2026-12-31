@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 6: Non-Standard Standard Errors (review cards) · PP419</title>
+<script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+</head><body>
+<canvas class="particles" aria-hidden="true"></canvas>
+<a class="seal" href="index.html" aria-label="Home"><img src="assets/seal.svg" alt="Muawiya seal" width="64" height="64"></a>
+<header><h1>Topic 6: Non-Standard Standard Errors</h1><p>PP419</p></header>
+<main>
+<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>
+<div class="tabs"><a href="topic-6-condensed.html">Condensed</a><a class="on" href="topic-6-cards.html">Review cards</a><a href="topic-6.html">Full notes</a></div>
+<div class="deck" data-topic="6">
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Do heteroskedasticity or correlated errors bias <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>β</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat\beta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1523em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span>?</span><span class="back" hidden><small>Rear</small><br>No. They break the standard errors.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>What do robust and clustered SEs allow?</span><span class="back" hidden><small>Rear</small><br>Robust: unequal variances. Clustered: also any correlation within a cluster, none across.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Direction of bias with positive correlation?</span><span class="back" hidden><small>Rear</small><br>SEs too small, so spurious significance.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Moulton factor?</span><span class="back" hidden><small>Rear</small><br>True variance = OLS variance × <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>ρ</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1+(n-1)\rho]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord mathnormal">ρ</span><span class="mclose">]</span></span></span></span>. Take the square root for the SE.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Why is DiD especially exposed?</span><span class="back" hidden><small>Rear</small><br>Long panels, persistent outcomes and persistent treatment.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Bertrand, Duflo and Mullainathan: headline?</span><span class="back" hidden><small>Rear</small><br>Fake laws came out &quot;significant&quot; far above 5% of the time (44% even with state-year clustering). Clustering by state: 6.3%.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Why does state-year clustering fail?</span><span class="back" hidden><small>Rear</small><br>Serial correlation runs across years within a state.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Few clusters versus few treated clusters?</span><span class="back" hidden><small>Rear</small><br>Few clusters: collapse, randomisation inference or wild bootstrap. Few treated: synthetic control with placebos.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Conditions for clustered SEs?</span><span class="back" hidden><small>Rear</small><br>Independence across clusters, about 50 clusters and, for DiD, enough treated ones.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Do fixed effects replace clustering?</span><span class="back" hidden><small>Rear</small><br>No. They remove constant unit traits and common shocks, not persistent local shocks.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Does the block bootstrap fix few clusters?</span><span class="back" hidden><small>Rear</small><br>No. It works with about 50.</span></button>
+</div>
+</main>
+<script src="assets/cards.js"></script>
+<script src="assets/page.js"></script>
+</body></html>

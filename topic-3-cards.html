@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic 3: Difference-in-Differences (review cards) · PP419</title>
+<script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/style.css">
+</head><body>
+<canvas class="particles" aria-hidden="true"></canvas>
+<a class="seal" href="index.html" aria-label="Home"><img src="assets/seal.svg" alt="Muawiya seal" width="64" height="64"></a>
+<header><h1>Topic 3: Difference-in-Differences</h1><p>PP419</p></header>
+<main>
+<p class="disclaimer">Student study notes. They may contain errors and are not official course material.</p>
+<div class="tabs"><a href="topic-3-condensed.html">Condensed</a><a class="on" href="topic-3-cards.html">Review cards</a><a href="topic-3.html">Full notes</a></div>
+<div class="deck" data-topic="3">
+<button type="button" class="flash"><span class="front"><small>Front</small><br>DiD estimator?</span><span class="back" hidden><small>Rear</small><br>(Treated post minus pre) minus (control post minus pre). In a regression, the coefficient on treated × after.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>State parallel trends.</span><span class="back" hidden><small>Rear</small><br>Without treatment, the treated would have <em>changed</em> by as much as the controls. About changes, not levels.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Other two identifying assumptions?</span><span class="back" hidden><small>Rear</small><br>No anticipation and no contamination (SUTVA).</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>What breaks parallel trends?</span><span class="back" hidden><small>Rear</small><br>Something that changes over time <strong>and</strong> hits the groups differently. Say what, when and why uneven.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>What do flat pre-trends show?</span><span class="back" hidden><small>Rear</small><br>They <em>support</em> parallel trends, never prove it. Insignificant is not zero.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Why does functional form matter?</span><span class="back" hidden><small>Rear</small><br>Parallel trends in levels is not parallel trends in logs or growth rates.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>When use DDD, and what must the regression include?</span><span class="back" hidden><small>Rear</small><br>When an unaffected subgroup shares the confounder. All three singles and all three pairs.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Confounded versus contaminated?</span><span class="back" hidden><small>Rear</small><br>Confounded: something else differs across groups. Contaminated: the treatment reaches controls.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Why can staggered TWFE fail even with parallel trends?</span><span class="back" hidden><small>Rear</small><br>Already-treated units serve as controls; with changing effects this can flip the sign.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Fix for serial correlation?</span><span class="back" hidden><small>Rear</small><br>Cluster by unit (needs about 50 clusters).</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Redding and Sturm (2008): design and headline?</span><span class="back" hidden><small>Rear</small><br>West German border cities versus others around division. Growth 0.75 percentage points a year lower; small cities hit more.</span></button>
+<button type="button" class="flash"><span class="front"><small>Front</small><br>Order for critiquing a DiD?</span><span class="back" hidden><small>Rear</small><br>Estimand and timing, equation, parallel trends and biggest threat, evidence, anticipation and contamination, timing and clustering, verdict.</span></button>
+</div>
+</main>
+<script src="assets/cards.js"></script>
+<script src="assets/page.js"></script>
+</body></html>
