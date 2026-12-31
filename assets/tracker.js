@@ -140,7 +140,7 @@ function planView(){
 }
 
 const open = new Set();
-const COLS = [...STAGES.map(([k,l])=>[k,l.replace(" / exam Qs","")]), ["done","Done"]];
+const COLS = [...STAGES.map(([k,l])=>[k,l.replace(" / exam Qs","")]), ["done","Solid"]];
 function box(u, k, label){
   const v = unit(u.id), n = k==="done" ? +v.done : v[k].length;
   return el("button",{className:"box"+(n?" on":""), ariaLabel:`${u.name}: ${label}, ${k==="done"?(n?"yes":"no"):n+" times"}`,
@@ -160,6 +160,7 @@ function topicRow(u){
   return out;
 }
 const counted = c => COURSES[c].flatMap(g=>g[1]).filter(u=>u.tip!=="skip" && !/-P\d/.test(u.id));
+const covered = list => list.filter(u=>{const v=unit(u.id);return v.done || v.s.length || v.r.length || v.m.length;}).length;
 function courseBar(){
   const bar = el("div",{className:"courses",role:"group",ariaLabel:"Course"});
   for (const c of ["all", ...EXAMS.map(e=>e.c)]){
@@ -169,7 +170,7 @@ function courseBar(){
       // start the chosen course at its top, without jumping if the switcher is not stuck yet
       const view = document.getElementById("view"), top = view.getBoundingClientRect().top + scrollY - document.getElementById("nav").offsetHeight - 16;
       if (scrollY > top) scrollTo({top, behavior:"instant"});
-    }}, el("span",{textContent:c==="all"?"All":"PP"+c}), el("small",{textContent:c==="all"?"3 courses":`${list.filter(u=>unit(u.id).done).length}/${list.length} done`})));
+    }}, el("span",{textContent:c==="all"?"All":"PP"+c}), el("small",{textContent:c==="all"?"3 courses":`${covered(list)}/${list.length} covered`})));
   }
   return bar;
 }
@@ -181,9 +182,9 @@ function listView(){
   for (const e of EXAMS){
     if (state.show && state.show !== "all" && state.show !== e.c) continue;
     const groups = COURSES[e.c];
-    const main = counted(e.c), done = main.filter(u=>unit(u.id).done).length;
+    const main = counted(e.c);
     const card = el("section",{className:"panel c"+e.c},
-      el("div",{className:"row head"}, el("h3",{textContent:`PP${e.c} · ${done} of ${main.length} done`}), ...COLS.map(c=>el("span",{textContent:c[1]}))));
+      el("div",{className:"row head"}, el("h3",{textContent:`PP${e.c} · ${covered(main)} of ${main.length} covered`}), ...COLS.map(c=>el("span",{textContent:c[1]}))));
     for (const [title,list] of groups){
       const shown = state.todo ? list.filter(u=>!unit(u.id).done && u.tip!=="skip") : list;
       if (shown.length) card.append(el("h2",{textContent:title}), ...shown.flatMap(topicRow));
