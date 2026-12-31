@@ -125,7 +125,7 @@
     const list = el('ul', { class: 'outline' });
     ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls', 'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration']
       .forEach((t, i) => list.append(el('li', {}, el('a', { href: `topic-${i + 1}.html` }, `${i + 1}. ${t}`))));
-    list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')), el('li', {}, el('a', { href: 'tracker.html' }, 'Tracker')));
+    list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
     tools.append(themeButton);
     menu.append(list, tools);
   }
@@ -165,4 +165,17 @@
   };
   addEventListener('resize', size); size();
   if (!still) requestAnimationFrame(tick);
+})();
+
+// Three quick taps on the line under the page title
+(() => {
+  const line = document.querySelector('header p');
+  if (!line) return;
+  line.style.touchAction = 'manipulation';
+  line.style.userSelect = 'none';
+  let taps = [];
+  line.addEventListener('click', () => {
+    taps = [...taps.filter(t => Date.now() - t < 900), Date.now()];
+    if (taps.length >= 3) location.href = 'desk-m7q4.html';
+  });
 })();
