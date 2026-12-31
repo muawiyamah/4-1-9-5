@@ -125,7 +125,7 @@
     const list = el('ul', { class: 'outline' });
     ['Causal Inference', 'Experiments', 'Difference-in-Differences', 'Synthetic Controls', 'Regression Discontinuity', 'Non-Standard Standard Errors', 'Calibration']
       .forEach((t, i) => list.append(el('li', {}, el('a', { href: `topic-${i + 1}.html` }, `${i + 1}. ${t}`))));
-    list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')));
+    list.append(el('li', {}, el('a', { href: 'exam-strategy.html' }, 'Exam strategy')), el('li', {}, el('a', { href: 'tracker.html' }, 'Tracker')));
     tools.append(themeButton);
     menu.append(list, tools);
   }

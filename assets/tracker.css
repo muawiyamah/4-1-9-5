@@ -1,0 +1,33 @@
+.trk svg{width:16px;height:16px;flex:none;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trk{font-variant-numeric:tabular-nums;--c:var(--head)}
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.exam{border:1px solid var(--line);border-radius:18px;padding:.7rem .8rem;line-height:1.35;background:color-mix(in srgb,var(--soft) 80%,transparent)}
+.exam b{display:block;color:var(--head);font-size:.8rem}.exam strong{display:block;font-size:1.4rem}.exam small{display:block;color:var(--mut)}
+.trk nav{display:flex;gap:1.5rem;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin:1rem 0}
+.trk nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.5rem 0;color:var(--mut)}
+.trk nav button.on{color:var(--fg);font-weight:700;border-color:var(--head)}
+.filter{display:flex;gap:.5rem}.filter button.on{border-color:var(--head);color:var(--head);font-weight:700}
+.hint{color:var(--mut);font-size:.85rem;line-height:1.5}
+.panel{border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:.5rem .8rem;margin-bottom:.9rem}
+.trk h3{margin:0;font-size:1rem}
+.trk section.panel h2{font-size:.85rem;margin:1rem 0 .3rem;padding:0;border:0;color:var(--mut)}
+.trk h2{font-size:1.1rem;margin:1.8rem 0 .6rem;padding:0;border:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,44px);gap:4px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.row.head{position:sticky;top:3rem;z-index:1;background:var(--soft);border:0;padding:8px 0}
+.row.head span{font-size:.65rem;text-align:center;color:var(--mut)}
+.trk .name{background:none;border:0;border-radius:0;padding:0;text-align:left;font-size:.9rem;line-height:1.35}
+.name small{color:var(--mut)}.name svg{width:12px;height:12px;margin-left:4px}
+.trk .box{width:44px;height:44px;padding:0;display:grid;place-items:center;font-weight:700;background:var(--bg)}
+.trk .box.on{background:var(--head);border-color:var(--head);color:var(--bg)}
+.row.done .name{color:var(--mut);text-decoration:line-through}
+.trk textarea{width:100%;min-height:4rem;margin:4px 0;font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.5rem}
+.task{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.task input{width:20px;height:20px;flex:none;accent-color:var(--head)}
+.task span{flex:1;min-width:0}.task.done span{text-decoration:line-through;color:var(--mut)}
+.task.examrow span{font-weight:700;color:var(--q)}
+.tag{flex:none;font-size:.75rem;color:var(--head)}
+.trk .mini{flex:none;font-size:.8rem;padding:.2rem .5rem;color:var(--mut)}
+.add{display:flex;gap:8px;padding:8px 0}
+.add input{flex:1;min-width:0;font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.3rem .6rem}
+.trk .tools{margin-top:1.5rem}
+.late h2{color:var(--q)}

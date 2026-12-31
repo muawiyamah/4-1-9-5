@@ -61,7 +61,7 @@ ${scripts}<script src="assets/page.js"></script>
 }
 
 const cards = TOPICS.map((t, i) => `<a class="card${READY[i + 1] ? '' : ' soon'}" href="topic-${i + 1}.html"><span>Topic ${i + 1}</span><strong>${esc(t)}</strong><small>${READY[i + 1] ? 'Read the notes →' : 'Coming soon'}</small></a>`).join('\n');
-page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a></div>\n<div class="cards">\n${cards}\n</div>`);
+page('index.html', 'PP419 study notes', 'Study notes', 'PP419', `<div class="tabs"><a class="on" href="index.html">Topics</a><a href="exam-strategy.html">Exam strategy</a><a href="tracker.html">Tracker</a></div>\n<div class="cards">\n${cards}\n</div>`);
 
 TOPICS.forEach((t, i) => {
   const n = i + 1, heading = `Topic ${n}: ${t}`;
@@ -81,7 +81,7 @@ TOPICS.forEach((t, i) => {
 });
 
 // Exam strategy: its own tab, built from the .md with personal to-dos and reminders left out
-const tabs = on => `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="index.html">Topics</a><a${on === 1 ? ' class="on"' : ''} href="exam-strategy.html">Exam strategy</a></div>`;
+const tabs = on => `<div class="tabs"><a${on === 0 ? ' class="on"' : ''} href="index.html">Topics</a><a${on === 1 ? ' class="on"' : ''} href="exam-strategy.html">Exam strategy</a><a href="tracker.html">Tracker</a></div>`;
 let plan = fs.readFileSync(path.join(root, 'PP419_Exam_Strategy.md'), 'utf8').replace(/\r\n/g, '\n')
   .replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, '');
 const swap = (from, to) => { if (!plan.includes(from)) throw new Error('Strategy text changed: ' + from); plan = plan.replace(from, to); };
