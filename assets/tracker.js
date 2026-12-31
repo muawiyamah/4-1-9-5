@@ -158,17 +158,31 @@ function topicRow(u){
   if (open.has(u.id)) out.push(el("textarea",{value:v.note,placeholder:"What did you do? What is still shaky?",ariaLabel:"Note for "+u.name,oninput:e=>{v.note=e.target.value;save();}}));
   return out;
 }
+const counted = c => COURSES[c].flatMap(g=>g[1]).filter(u=>u.tip!=="skip" && !/-P\d/.test(u.id));
+function courseBar(){
+  const bar = el("div",{className:"courses",role:"group",ariaLabel:"Course"});
+  for (const c of ["all", ...EXAMS.map(e=>e.c)]){
+    const on = (state.show||"all") === c, list = c==="all" ? [] : counted(c);
+    bar.append(el("button",{className:on?"on":"",ariaPressed:on,onclick:()=>{
+      state.show=c; commit();
+      // start the chosen course at its top, without jumping if the switcher is not stuck yet
+      const view = document.getElementById("view"), top = view.getBoundingClientRect().top + scrollY - document.getElementById("nav").offsetHeight - 16;
+      if (scrollY > top) scrollTo({top, behavior:"instant"});
+    }}, el("span",{textContent:c==="all"?"All":"PP"+c}), el("small",{textContent:c==="all"?"3 courses":`${list.filter(u=>unit(u.id).done).length}/${list.length} done`})));
+  }
+  return bar;
+}
 function listView(){
   const bar = el("div",{className:"filter"});
   for (const [val,label] of [[false,"All topics"],[true,"Still to do"]])
     bar.append(el("button",{textContent:label,className:!!state.todo===val?"on":"",onclick:()=>{state.todo=val;commit();}}));
   const out = [bar, el("p",{className:"hint",textContent:"Tap a box to tick it. Tap again to count 2, 3, 4, then it clears. Tap a topic to add a note"})];
   for (const e of EXAMS){
+    if (state.show && state.show !== "all" && state.show !== e.c) continue;
     const groups = COURSES[e.c];
-    const counted = groups.flatMap(g=>g[1]).filter(u=>u.tip!=="skip" && !/-P\d/.test(u.id));
-    const done = counted.filter(u=>unit(u.id).done).length;
+    const main = counted(e.c), done = main.filter(u=>unit(u.id).done).length;
     const card = el("section",{className:"panel c"+e.c},
-      el("div",{className:"row head"}, el("h3",{textContent:`PP${e.c} · ${done} of ${counted.length} done`}), ...COLS.map(c=>el("span",{textContent:c[1]}))));
+      el("div",{className:"row head"}, el("h3",{textContent:`PP${e.c} · ${done} of ${main.length} done`}), ...COLS.map(c=>el("span",{textContent:c[1]}))));
     for (const [title,list] of groups){
       const shown = state.todo ? list.filter(u=>!unit(u.id).done && u.tip!=="skip") : list;
       if (shown.length) card.append(el("h2",{textContent:title}), ...shown.flatMap(topicRow));
@@ -224,7 +238,7 @@ function render(){
   renderExams();
   const tabs = [["list","Checklist"],["plan","Plan"]];
   if (state.tab !== "plan") state.tab = "list";
-  document.getElementById("nav").replaceChildren(...tabs.map(([k,label])=>el("button",{textContent:label,className:state.tab===k?"on":"",onclick:()=>{state.tab=k;commit();scrollTo(0,0);}})));
+  document.getElementById("nav").replaceChildren(...tabs.map(([k,label])=>el("button",{textContent:label,className:state.tab===k?"on":"",onclick:()=>{state.tab=k;commit();scrollTo(0,0);}})), ...(state.tab==="list" ? [courseBar()] : []));
   document.getElementById("view").replaceChildren(...(state.tab==="plan" ? planView() : listView()), tools());
 }
 render();

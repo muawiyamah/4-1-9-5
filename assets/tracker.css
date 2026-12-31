@@ -3,9 +3,13 @@
 .exams{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .exam{border:1px solid var(--line);border-radius:18px;padding:.7rem .8rem;line-height:1.35;background:color-mix(in srgb,var(--soft) 80%,transparent)}
 .exam b{display:block;color:var(--head);font-size:.8rem}.exam strong{display:block;font-size:1.4rem}.exam small{display:block;color:var(--mut)}
-.trk nav{display:flex;gap:1.5rem;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin:1rem 0}
+.trk nav{display:flex;flex-wrap:wrap;column-gap:1.5rem;position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin:1rem 0}
 .trk nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.5rem 0;color:var(--mut)}
 .trk nav button.on{color:var(--fg);font-weight:700;border-color:var(--head)}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;width:100%;padding:.5rem 0}
+.trk nav .courses button{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:.35rem;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--fg);font-weight:700}
+.courses small{font-size:.7rem;font-weight:400;color:var(--mut)}
+.trk nav .courses button.on{background:var(--head);border-color:var(--head);color:var(--bg)}.courses .on small{color:var(--bg)}
 .filter{display:flex;gap:.5rem}.filter button.on{border-color:var(--head);color:var(--head);font-weight:700}
 .hint{color:var(--mut);font-size:.85rem;line-height:1.5}
 .panel{border:1px solid var(--line);border-radius:18px;background:var(--soft);padding:.5rem .8rem;margin-bottom:.9rem}
@@ -13,7 +17,7 @@
 .trk section.panel h2{font-size:.85rem;margin:1rem 0 .3rem;padding:0;border:0;color:var(--mut)}
 .trk h2{font-size:1.1rem;margin:1.8rem 0 .6rem;padding:0;border:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,44px);gap:4px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
-.row.head{position:sticky;top:3rem;z-index:1;background:var(--soft);border:0;padding:8px 0}
+.row.head{position:sticky;top:7rem;z-index:1;background:var(--soft);border:0;padding:8px 0}
 .row.head span{font-size:.65rem;text-align:center;color:var(--mut)}
 .trk .name{background:none;border:0;border-radius:0;padding:0;text-align:left;font-size:.9rem;line-height:1.35}
 .name small{color:var(--mut)}.name svg{width:12px;height:12px;margin-left:4px}
